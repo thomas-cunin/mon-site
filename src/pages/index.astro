@@ -1,1195 +1,455 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import css from "../pop/pop.css?raw";
+import js from "../pop/pop.js?raw";
 ---
 
 <Layout
-  title="Développeur Web Freelance à Strasbourg | Thomas Cunin"
-  description="Thomas Cunin, développeur web freelance à Strasbourg. Création de sites internet, applications web et e-commerce sur mesure avec React, Next.js, Symfony et Node.js. Devis gratuit."
+  title="Développeur web freelance à Strasbourg | Thomas Cunin"
+  description="Développeur web freelance à Strasbourg : création de sites internet, sites vitrines et applications web sur mesure, de l'idée à la mise en ligne. Parlons de votre projet."
 >
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="/" class="logo" aria-label="Thomas Cunin - Accueil">
-        <div class="logo-mark" aria-hidden="true">TC</div>
-        <span class="logo-name">Thomas Cunin</span>
-      </a>
-      <nav class="nav" aria-label="Navigation principale">
-        <a href="#expertise" data-umami-event="nav-expertise-click">Expertise</a>
-        <a href="#services" data-umami-event="nav-services-click">Services</a>
-        <a href="#projets" data-umami-event="nav-projets-click">Projets</a>
-        <a href="#about" data-umami-event="nav-about-click">À propos</a>
-        <a href="#contact" data-umami-event="nav-contact-click">Contact</a>
-      </nav>
-      <a
-        href="mailto:thomas.cunin@outlook.fr"
-        class="cta-btn"
-        data-umami-event="header-contact-click"
-      >
-        Discutons de votre projet
-      </a>
-      <button class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<style is:inline set:html={css}></style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+    <symbol id="star" viewBox="-50 -50 100 100"><path data-star="10,50,30" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Thomas Cunin, accueil"><span class="tc">TC</span><span><b>Thomas Cunin</b><small>Développeur web · Strasbourg</small></span></a>
+  <ul class="nav">
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-btn" aria-expanded="false" aria-controls="overlay">Menu</button>
+</header>
+<nav class="overlay" id="overlay" aria-label="Menu" hidden>
+  <button class="close">Fermer</button>
+  <a href="#realisations">Réalisations</a><a href="#services">Services</a><a href="#projets">Projets</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+</nav>
+
+<a class="fab" href="#contact" aria-label="Discutons de votre projet">
+  <span class="disc"></span>
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="fabc" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text font-family="Archivo" font-weight="900" font-size="12.5" fill="#141414"><textPath href="#fabc" textLength="255" lengthAdjust="spacing">PARLONS-EN · PARLONS-EN · PARLONS-EN ·</textPath></text></svg>
+  <span class="mid" aria-hidden="true">→</span>
+</a>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Accueil">
+  <div class="burst" aria-hidden="true">
+    <div class="bulb">
+      <svg viewBox="0 0 200 260" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="glow"><path d="M100 34 C52 34 32 72 37 106 C42 140 72 156 74 190 L126 190 C128 156 158 140 163 106 C168 72 148 34 100 34 Z" fill="#FFD23F" stroke="none"/></g>
+        <g filter="url(#rough)">
+          <path class="ln" style="--i:0" pathLength="1" d="M100 32 C50 30 30 72 36 106 C42 140 72 156 74 192 L126 190 C128 156 160 140 164 104 C168 70 146 34 96 36 C70 38 56 54 50 66"/>
+          <path class="ln" style="--i:2" pathLength="1" d="M86 190 L90 140 L100 156 L110 140 L114 190"/>
+          <path class="ln" style="--i:3" pathLength="1" d="M76 206 L126 204 M78 222 L122 221 M90 238 L112 238"/>
+          <path class="ln" style="--i:4" pathLength="1" d="M100 2 L100 16 M28 22 L40 36 M172 22 L160 36 M4 100 L20 100 M196 100 L180 100"/>
+        </g>
+      </svg>
     </div>
+    <div class="s" data-x=".24" data-y=".22" data-w=".30" data-spin="6"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="#00766E" stroke="#141414" stroke-width="3"/></svg></div>
+    <div class="s" data-x=".80" data-y=".20" data-w=".26" data-spin="-14"><svg viewBox="0 0 200 104"><path d="M2 102 A98 98 0 0 1 198 102 Z" fill="#FFD23F" stroke="#141414" stroke-width="3"/></svg></div>
+    <div class="s" data-x=".78" data-y=".70" data-w=".23" data-spin="22"><svg viewBox="-50 -50 100 100"><path data-star="12,49,30" fill="#FF5A36" stroke="#141414" stroke-width="2"/></svg></div>
+    <div class="s" data-x=".24" data-y=".72" data-w=".30" data-spin="-4"><svg viewBox="0 0 260 90"><path d="M16 60 Q46 8 76 50 T136 50 T196 50 T246 34" fill="none" stroke="#FF9EC7" stroke-width="26" stroke-linecap="round"/></svg></div>
+    <div class="s" data-x=".54" data-y=".06" data-w=".09" data-spin="40"><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" fill="#141414"/></svg></div>
+    <div class="s" data-x=".95" data-y=".46" data-w=".1" data-spin="0"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF9EC7" stroke="#141414" stroke-width="3"/></svg></div>
+    <div class="s" data-x=".50" data-y=".93" data-w=".13" data-spin="-30"><svg viewBox="0 0 100 90"><path d="M50 4 L96 86 L4 86 Z" fill="#FFD23F" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="s" data-x=".04" data-y=".46" data-w=".12" data-spin="10"><svg viewBox="0 0 120 120"><path d="M10 110 C 20 40 70 20 104 22 M78 6 L106 22 L86 48" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+
+  <h1 class="disp">
+    <span class="kick">Développeur web à Strasbourg · création de sites internet</span>
+    <span class="ln"><span class="w" style="--d:0;--r:-10deg">De</span> <span class="w it" style="--d:1;--r:8deg">l'idée</span></span>
+    <span class="ln"><span class="w" style="--d:2;--r:6deg">au</span> <span class="w" style="--d:3;--r:-6deg">site</span></span>
+    <span class="ln"><span class="w" style="--d:4;--r:-4deg">qui</span> <span class="w hl" style="--d:5;--r:10deg">claque.</span></span>
+  </h1>
+
+  <div class="hero-foot">
+    <p><strong>Développeur freelance à Strasbourg</strong>, j'accompagne les entreprises et créateurs dans la conception de solutions sur mesure. Du site vitrine à l'application métier, transformons vos idées en réalité.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Parlons de votre idée <span class="ar">→</span></a>
+      <a class="ulink" href="#realisations">Voir les réalisations</a>
+    </div>
+    <span class="spacer"></span>
+  </div>
+
+  <div class="stamp" aria-hidden="true">
+    <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="77" fill="#F6F0E4" stroke="#141414" stroke-width="3"/><defs><path id="stc" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text font-family="Archivo" font-weight="900" font-size="12" fill="#141414"><textPath href="#stc" textLength="360" lengthAdjust="spacingAndGlyphs">THOMAS CUNIN · DÉVELOPPEUR WEB · STRASBOURG ·</textPath></text></svg>
+    <div class="core"><svg viewBox="-50 -50 100 100"><path data-star="8,48,20" fill="#141414"/></svg></div>
+  </div>
+</section>
+
+<!-- ================= BANDS ================= -->
+<div class="bands" aria-hidden="true">
+  <div class="band b"><div class="tr" data-speed="-0.6"></div></div>
+  <div class="band a"><div class="tr" data-speed="0.8"></div></div>
+</div>
+
+<!-- ================= SEQUENCE ================= -->
+<section class="seq" id="methode" aria-label="De l'idée à la réalisation">
+  <div class="seq-pin">
+    <div class="seq-head">
+      <h2 class="disp">Le croquis, la maquette, <span class="it">le site.</span></h2>
+      <span class="hint">continuez à défiler ↓</span>
+    </div>
+
+    <div>
+      <div class="steps">
+        <div class="step on" data-c="var(--sun)"><span class="n">01</span><h3 class="disp">On en <span class="it">parle</span></h3><p>Chaque projet démarre par un échange pour comprendre vos enjeux.</p></div>
+        <div class="step" data-c="var(--pink)"><span class="n">02</span><h3 class="disp">Je <span class="it">dessine</span></h3><p>Qu'il s'agisse d'une idée naissante ou d'un cahier des charges détaillé.</p></div>
+        <div class="step" data-c="var(--tomato)"><span class="n">03</span><h3 class="disp">Je <span class="it">construis</span></h3><p>Je vous accompagne de la conception au déploiement.</p></div>
+        <div class="step" data-c="var(--teal)"><span class="n">04</span><h3 class="disp">Ça <span class="it">vit !</span></h3><p>Et au-delà : votre image de marque, toujours à jour.</p></div>
+      </div>
+      <div class="track" aria-hidden="true"><b style="--c:var(--sun)"><i></i></b><b style="--c:var(--pink)"><i></i></b><b style="--c:var(--tomato)"><i></i></b><b style="--c:var(--teal)"><i></i></b></div>
+    </div>
+
+    <div class="sheet-wrap" aria-hidden="true">
+      <div class="sheet">
+        <span class="tape l"></span><span class="tape r"></span>
+        <!-- 1. talk -->
+        <svg class="lay sk" id="L1" viewBox="0 0 1440 900" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <g filter="url(#rough2)">
+            <path class="d" pathLength="1" d="M190 170 C190 120 230 100 300 100 L640 100 C710 100 740 125 740 175 L740 330 C740 380 710 400 640 400 L380 400 L300 480 L310 400 L290 400 C230 400 190 380 190 330 Z"/>
+            <path class="d" pathLength="1" d="M260 190 Q300 170 340 190 T420 190 T500 190 T580 190 T660 190 M260 250 Q300 230 340 250 T420 250 T500 250 T560 250 M260 310 Q300 290 340 310 T420 310 T480 310"/>
+            <path class="d" pathLength="1" d="M760 470 C760 430 790 410 850 410 L1180 410 C1240 410 1260 430 1260 470 L1260 610 C1260 650 1240 670 1180 670 L1110 670 L1120 750 L1040 670 L850 670 C790 670 760 650 760 610 Z"/>
+            <path class="d" pathLength="1" d="M830 490 Q870 470 910 490 T990 490 T1070 490 T1150 490 T1190 490 M830 550 Q870 530 910 550 T990 550 T1070 550 T1120 550 M830 610 Q870 590 910 610 T990 610"/>
+            <path class="d" pathLength="1" d="M1080 140 C1048 140 1036 164 1040 186 C1044 206 1060 214 1060 236 L1100 236 C1100 214 1116 206 1120 186 C1124 164 1112 140 1080 140 Z M1066 252 L1094 252 M1080 110 L1080 124 M1030 128 L1040 140 M1130 128 L1120 140"/>
+          </g>
+          <text x="300" y="720" fill="#FF5A36" stroke="none" font-family="Instrument Serif" font-style="italic" font-size="84">et si… ?</text>
+        </svg>
+        <!-- 2. sketch wireframe -->
+        <svg class="lay sk" id="L2" viewBox="0 0 1440 900" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <g filter="url(#rough)">
+            <path class="d" pathLength="1" d="M60 70 L150 68 M60 92 L130 92"/>
+            <path class="d" pathLength="1" d="M520 80 L580 80 M620 80 L700 80 M740 80 L800 80 M840 80 L900 80 M1340 66 L1380 66 M1340 80 L1380 80 M1340 94 L1380 94"/>
+            <path class="d" pathLength="1" d="M62 160 L120 132 L150 190 L190 140 L230 186 L270 136 L300 190 L350 140 L390 186 L430 140 L470 188 L520 138 L560 190 L610 150 M62 250 L110 216 L150 270 L190 222 L240 270 L280 222 L330 268 L380 226 L420 266"/>
+            <path class="d" pathLength="1" d="M1040 150 L1360 150 M1040 180 L1330 180 M1040 210 L1250 210"/>
+            <path class="d" pathLength="1" d="M58 310 L1384 306 L1382 702 L60 704 Z M60 310 L1380 700 M1384 310 L62 700"/>
+            <path class="d" pathLength="1" d="M70 760 L250 758 M70 790 L300 790 M70 815 L260 815 M410 760 L590 758 M410 790 L640 790 M410 815 L600 815 M750 760 L930 758 M750 790 L980 790 M750 815 L940 815 M1090 760 L1270 758 M1090 790 L1320 790 M1090 815 L1280 815"/>
+          </g>
+          <text x="720" y="600" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="300" style="font-stretch:125%" stroke="#141414" stroke-width="3" fill="none" filter="url(#rough)" class="bigword">BOIS</text>
+          <g fill="#FF5A36" stroke="none" font-family="Instrument Serif" font-style="italic" font-size="46" class="notes">
+            <text x="640" y="236">← gros titre</text>
+            <text x="1010" y="290">grande photo ↓</text>
+            <text x="960" y="120">menu ↑</text>
+          </g>
+        </svg>
+        <!-- 3. colour mockup -->
+        <svg class="lay" id="L3" viewBox="0 0 1440 900">
+          <rect class="b" width="1440" height="900" fill="#1d140f"/>
+          <rect class="b" x="60" y="62" width="100" height="16" fill="#F6F0E4"/>
+          <rect class="b" x="60" y="86" width="70" height="8" fill="#c9884a"/>
+          <g class="b" fill="#8b7b6c"><rect x="520" y="74" width="60" height="10"/><rect x="620" y="74" width="80" height="10"/><rect x="740" y="74" width="60" height="10"/><rect x="840" y="74" width="60" height="10"/></g>
+          <rect class="b" x="60" y="140" width="560" height="56" fill="#F6F0E4"/>
+          <rect class="b" x="60" y="214" width="300" height="56" fill="#F6F0E4"/>
+          <rect class="b" x="374" y="214" width="170" height="56" fill="#e3913f"/>
+          <g class="b" fill="#8b7b6c"><rect x="1040" y="142" width="320" height="12"/><rect x="1040" y="172" width="290" height="12"/><rect x="1040" y="202" width="210" height="12"/></g>
+          <rect class="b" x="60" y="310" width="1320" height="392" fill="#6b3b1e"/>
+          <circle class="b" cx="720" cy="420" r="120" fill="#f0a24f"/>
+          <rect class="b" x="60" y="560" width="1320" height="142" fill="#3a2416"/>
+          <text class="b" x="720" y="660" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="300" style="font-stretch:125%" fill="#F6F0E4" fill-opacity=".9">BOIS</text>
+          <g class="b" fill="#F6F0E4"><rect x="70" y="752" width="180" height="16"/><rect x="410" y="752" width="180" height="16"/><rect x="750" y="752" width="180" height="16"/><rect x="1090" y="752" width="180" height="16"/></g>
+          <g class="b" fill="#8b7b6c"><rect x="70" y="784" width="230" height="10"/><rect x="410" y="784" width="230" height="10"/><rect x="750" y="784" width="230" height="10"/><rect x="1090" y="784" width="230" height="10"/><rect x="70" y="806" width="190" height="10"/><rect x="410" y="806" width="190" height="10"/><rect x="750" y="806" width="190" height="10"/><rect x="1090" y="806" width="190" height="10"/></g>
+        </svg>
+        <!-- 4. the real thing -->
+        <img class="lay lay-img" id="L4" src="/assets/etudes/fil-du-bois-hero.jpg" alt="Le site terminé : page d'accueil d'un menuisier, étape « Ça vit »" width="1440" height="900" loading="lazy" decoding="async">
+      </div>
+      <div class="vit">Ça<br>vit !</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RÉALISATIONS (tableau de polaroids) ================= -->
+<section class="etudes" id="realisations" aria-labelledby="et-t">
+  <div class="board">
+    <svg class="et-blob" style="right:-120px;bottom:-140px;width:520px" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#005a54"/></svg>
+    <div class="et-head">
+      <h2 class="disp" id="et-t">Réalisations</h2>
+      <p>Des sites et une application, de l'idée à la mise en ligne. <em>Attrapez une carte, ouvrez le projet.</em></p>
+    </div>
+    <div class="throw-hint" aria-hidden="true">attrapez, lancez !<svg viewBox="0 0 80 50" fill="none" stroke="#FFD23F" stroke-width="4" stroke-linecap="round"><path d="M4 8 C30 4 52 18 62 40 M48 36 L63 42 L70 26"/></svg></div>
+    <div class="card-stack">
+      <figure class="card has-case" data-x=".53" data-y=".03" data-r="-3" data-case="hodera-site" data-kind="realisation" tabindex="0" role="button" aria-label="Ouvrir le projet Hodera, Site vitrine"><span class="tp" style="--tr:-4deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/clients/hodera-site-hero.jpg" alt="Page d'accueil du site vitrine Hodera, onboarding des collaborateurs" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Hodera</b><small>Site vitrine</small></figcaption></figure>
+      <figure class="card has-case" data-x=".77" data-y=".07" data-r="5" data-case="hodera-solution" data-kind="realisation" tabindex="0" role="button" aria-label="Ouvrir le projet Hodera, L&#x27;application"><span class="tp" style="--tr:3deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/clients/hodera-app-suivi.jpg" alt="Application Hodera : tableau de suivi des collaborateurs inscrits" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Hodera</b><small>L&#x27;application</small></figcaption></figure>
+      <figure class="card has-case" data-x=".02" data-y=".36" data-r="-5" data-case="hypnosez" data-kind="realisation" tabindex="0" role="button" aria-label="Ouvrir le projet Hypnosez, Psychologue"><span class="tp" style="--tr:-6deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/clients/hypnosez-hero.jpg" alt="Page d'accueil du site Hypnosez, psychologue et hypnothérapeute à Barr" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Hypnosez</b><small>Psychologue</small></figcaption></figure>
+      <figure class="card has-case" data-x=".27" data-y=".33" data-r="3" data-case="cleantacaisse" data-kind="realisation" tabindex="0" role="button" aria-label="Ouvrir le projet CleanTaCaisse, Nettoyage auto"><span class="tp" style="--tr:5deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/clients/cleantacaisse-hero.jpg" alt="Page d'accueil du site CleanTaCaisse, nettoyage intérieur auto près de Brumath" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>CleanTaCaisse</b><small>Nettoyage auto</small></figcaption></figure>
+      <figure class="card has-case" data-x=".52" data-y=".37" data-r="-2" data-case="le-cocon" data-kind="etude" tabindex="0" role="button" aria-label="Ouvrir le projet Le Cocon, Massage bien-être"><span class="tp" style="--tr:-2deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/etudes/le-cocon-hero.jpg" alt="Étude de design Le Cocon, site d'un salon de massage bien-être" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Le Cocon</b><small>Massage bien-être</small></figcaption></figure>
+      <figure class="card has-case" data-x=".77" data-y=".35" data-r="6" data-case="atelier-chene" data-kind="etude" tabindex="0" role="button" aria-label="Ouvrir le projet Atelier Chêne, Cuisiniste"><span class="tp" style="--tr:4deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/etudes/atelier-chene-hero.jpg" alt="Étude de design Atelier Chêne, site d'un cuisiniste" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Atelier Chêne</b><small>Cuisiniste</small></figcaption></figure>
+      <figure class="card has-case" data-x=".15" data-y=".66" data-r="4" data-case="jardin-flottant" data-kind="etude" tabindex="0" role="button" aria-label="Ouvrir le projet Jardin Flottant, Paysagiste"><span class="tp" style="--tr:-5deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/etudes/jardin-flottant-hero.jpg" alt="Étude de design Jardin Flottant, site d'un paysagiste" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Jardin Flottant</b><small>Paysagiste</small></figcaption></figure>
+      <figure class="card has-case" data-x=".45" data-y=".67" data-r="-4" data-case="monolithe" data-kind="etude" tabindex="0" role="button" aria-label="Ouvrir le projet Monolithe, Salle de bain"><span class="tp" style="--tr:2deg"></span><span class="read" aria-hidden="true">Ouvrir →</span><img src="/assets/etudes/monolithe-hero.jpg" alt="Étude de design Monolithe, site de rénovation de salles de bain" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Monolithe</b><small>Salle de bain</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BANDS 2 ================= -->
+<div class="bands" aria-hidden="true">
+  <div class="band a" style="background:var(--pink)"><div class="tr" data-speed="0.7"></div></div>
+  <div class="band b" style="background:var(--cream)"><div class="tr" data-speed="-0.5"></div></div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services" aria-labelledby="sv-t">
+  <div class="sv-head">
+    <h2 class="disp rv" id="sv-t">Ce que <span class="it">je</span> fais</h2>
+    <p class="rv" style="--dl:.1s">Des prestations de développement web sur mesure pour les entreprises, les associations ou les particuliers.</p>
+  </div>
+  <div class="sv-grid">
+    <article class="sv c1">
+      <div class="shape" style="right:-12%;top:-16%;width:48%;aspect-ratio:1;--hov:translate(-30px,30px) scale(1.08)"><svg viewBox="0 0 200 200" style="--rs:.4"><circle cx="100" cy="100" r="98" fill="#FFD23F" stroke="#141414" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="#00766E" stroke="#141414" stroke-width="3"/><rect x="96" y="0" width="8" height="54" fill="#141414"/></svg></div>
+      <div class="num"><span>01</span></div>
+      <h3 class="disp">Création de sites web</h3>
+      <p>Conception et développement de sites internet, sites vitrines et applications web. Chaque projet est optimisé pour le référencement naturel (SEO) et pensé pour convertir vos visiteurs en clients.</p>
+      <div class="tech">React · Next.js · Symfony</div>
+    </article>
+    <article class="sv c2">
+      <div class="shape" style="right:-4%;top:-6%;width:42%;aspect-ratio:1;--hov:rotate(25deg) scale(1.08)"><svg viewBox="0 0 200 200" style="--rs:-.5" fill="none" stroke="#141414" stroke-width="3"><circle cx="50" cy="50" r="40" fill="#FF5A36"/><circle cx="150" cy="150" r="40" fill="#00766E"/><circle cx="150" cy="50" r="22" fill="#F6F0E4"/><path d="M80 70 C110 90 120 110 120 128 M88 48 L128 50" stroke-width="7" stroke-linecap="round"/></svg></div>
+      <div class="num"><span>02</span></div>
+      <h3 class="disp">Intégration API</h3>
+      <p>Automatisez et connectez vos outils. Gagnez en productivité en connectant vos outils (Stripe, CRM, Mailing) au cœur de votre écosystème web. Moins de saisie manuelle, plus d'efficacité.</p>
+      <div class="tech">REST · GraphQL · Webhook</div>
+    </article>
+    <article class="sv c3">
+      <div class="shape" style="right:-10%;top:-14%;width:46%;aspect-ratio:1;--hov:translateY(-20px) scale(1.06)"><svg viewBox="-50 -50 100 100" style="--rs:.6"><path data-star="16,49,34" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/><circle r="13" fill="#00766E" stroke="#141414" stroke-width="1.5"/></svg></div>
+      <div class="num"><span>03</span></div>
+      <h3 class="disp">DevOps &amp;<br>déploiement</h3>
+      <p>Mise en place de pipelines CI/CD, conteneurisation Docker, hébergement cloud et monitoring. Vos applications web restent rapides, fiables et sécurisées en production.</p>
+      <div class="tech">Docker · CI/CD · AWS</div>
+    </article>
+    <article class="sv c4">
+      <div class="shape" style="right:-6%;top:-8%;width:42%;aspect-ratio:1;--hov:translate(-20px,10px) rotate(-12deg)"><svg viewBox="0 0 200 200" style="--rs:-.3"><path d="M20 62 H74 A26 26 0 1 1 126 62 H180 V112 A26 26 0 1 0 180 164 V184 H20 V140 A26 26 0 1 1 20 88 Z" fill="#00766E" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="130" r="18" fill="#FFD23F" stroke="#141414" stroke-width="3"/></svg></div>
+      <div class="num"><span>04</span></div>
+      <h3 class="disp">Extensions navigateur</h3>
+      <p>Outils de productivité sur mesure. Optimisez le quotidien de vos équipes avec des extensions Chrome dédiées à l'automatisation de vos tâches récurrentes.</p>
+      <div class="tech">Chrome · Manifest V3 · JS</div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PROJETS ================= -->
+<section class="projets" id="projets" aria-labelledby="pj-t">
+  <div class="pj-head">
+    <h2 class="disp rv" id="pj-t">Chaque projet <span class="it">est unique</span></h2>
+    <p class="rv" style="--dl:.1s">Quel que soit votre besoin, je m'adapte pour concevoir la solution technique la plus pertinente. Voici les types de projets que je réalise au quotidien.</p>
+  </div>
+  <ol class="pj-list">
+    <li class="pj open rv"><button aria-expanded="true"><span class="ix">a.</span><span class="t">Solution complète à contenu managé</span><span class="pl" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Un site ou une application clé en main avec un back-office intuitif pour gérer vos contenus en toute autonomie. J'utilise Payload CMS pour vous offrir une interface d'administration ultra-simple et 100% personnalisée, loin des usines à gaz classiques.</p><small>Payload CMS · Next.js · Headless</small></div></div></div></li>
+    <li class="pj rv"><button aria-expanded="false"><span class="ix">b.</span><span class="t">Application web &amp; PWA</span><span class="pl" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>L'expérience d'une application mobile, sans les contraintes des stores. Offrez à vos utilisateurs une interface fluide, rapide et accessible hors connexion, directement depuis leur navigateur.</p><small>React · PWA · Offline</small></div></div></div></li>
+    <li class="pj rv"><button aria-expanded="false"><span class="ix">c.</span><span class="t">Site vitrine à contenu managé</span><span class="pl" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Un site vitrine moderne, rapide et optimisé pour le référencement naturel, avec un espace d'administration simple pour mettre à jour vos textes, images et informations quand vous le souhaitez. Votre image de marque, toujours à jour.</p><small>SEO · CMS · Responsive</small></div></div></div></li>
+    <li class="pj rv"><button aria-expanded="false"><span class="ix">d.</span><span class="t">Projet sur mesure</span><span class="pl" aria-hidden="true">+</span></button><div class="bd"><div><div class="in"><p>Vous avez un défi complexe ? J'ai la solution technique. Plateforme métier, tableau de bord spécifique ou automatisation : je conçois l'outil qui s'adapte à vos processus, et non l'inverse.</p><small>Node.js · Symfony · Sur mesure</small></div></div></div></li>
+  </ol>
+  <div class="pj-outro rv">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="9,48,22" fill="#FFD23F"/></svg>
+    <p>Chaque projet démarre par un échange pour comprendre vos enjeux. Qu'il s'agisse d'<em>une idée naissante</em> ou d'un cahier des charges détaillé, je vous accompagne de la conception au déploiement — et au-delà. Peu importe la nature de votre projet, il existe toujours une solution technique adaptée, et c'est mon métier de la trouver pour vous.</p>
+  </div>
+</section>
+
+<!-- ================= A PROPOS ================= -->
+<section class="about" id="apropos" aria-labelledby="ab-t">
+  <div class="collage rv" style="--rr:-4deg">
+    <span class="ci" aria-hidden="true"></span>
+    <span class="bk" aria-hidden="true"></span>
+    <figure class="ph">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="/assets/moi.jpg" alt="Portrait de Thomas Cunin" width="675" height="900" loading="lazy" decoding="async">
+      <figcaption>Thomas Cunin<small>Strasbourg, France</small></figcaption>
+    </figure>
+    <div class="five">
+      <svg class="st" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="14,49,40" fill="#FF5A36" stroke="#141414" stroke-width="1.2"/></svg>
+      <div class="tx"><b>5+</b><small>ans d'expérience</small></div>
+    </div>
+    <svg class="sq" viewBox="0 0 260 90" aria-hidden="true"><path d="M16 60 Q46 8 76 50 T136 50 T196 50 T246 34" fill="none" stroke="#FF9EC7" stroke-width="22" stroke-linecap="round"/><path d="M16 60 Q46 8 76 50 T136 50 T196 50 T246 34" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" transform="translate(4 14)"/></svg>
+  </div>
+  <div class="ab-txt">
+    <h2 class="disp rv" id="ab-t"><span class="it">à propos de</span>Thomas Cunin</h2>
+    <p class="lead rv" style="--dl:.08s">Passionné par le code et la résolution de problèmes, je mets mes 5 années d'expertise au service de projets qui ont du sens. Mon approche est simple : être <em>votre partenaire technique</em>, pas seulement votre exécutant.</p>
+    <p class="rv" style="--dl:.14s">Je privilégie la transparence, la propreté du code et une communication fluide pour que la technique ne soit plus un frein, mais un moteur pour votre croissance.</p>
+    <dl class="ab-meta rv" style="--dl:.2s">
+      <dt>Métier</dt><dd>Développeur fullstack, Strasbourg, France</dd>
+      <dt>Outils</dt><dd>React · Next.js · Node.js · Symfony · PHP · DevOps · Payload CMS · Tailwind</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" aria-labelledby="ct-t">
+  <svg class="ct-shape" style="right:-140px;top:-150px;width:min(36vw,470px)" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#FFD23F" stroke="#141414" stroke-width="2"/><circle cx="100" cy="100" r="52" fill="#FF5A36" stroke="#141414" stroke-width="2"/></svg>
+  <svg class="ct-shape spinme" style="right:min(16vw,230px);top:min(30vw,420px);width:min(12vw,150px)" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,28" fill="#FF9EC7" stroke="#141414" stroke-width="1.5"/></svg>
+  <span class="note rv">Prêt à collaborer ?</span>
+  <h2 class="disp rv" id="ct-t">Lançons <span class="y">votre</span><br>projet.</h2>
+  <p class="lead rv">Vous cherchez un développeur web à Strasbourg pour votre prochain projet ? Discutons de vos besoins.</p>
+  <a class="mail rv" href="mailto:thomas.cunin@outlook.fr" aria-label="Écrire à thomas.cunin@outlook.fr"><span>thomas.cunin</span><span>@outlook.fr</span></a>
+  <div class="ct-row rv">
+    <a class="btn sun" href="mailto:thomas.cunin@outlook.fr">Discutons de votre projet <span class="ar">→</span></a>
+    <a class="ulink" href="https://www.linkedin.com/in/thomas-cunin/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="ulink" href="https://www.malt.fr/profile/thomascunin1" target="_blank" rel="noopener">Malt</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ft">
+    <div>
+      <a class="brand" href="#top"><span class="tc">TC</span><span><b>Thomas Cunin</b></span></a>
+      <p>Développeur web freelance à Strasbourg. Création de sites internet, applications web et solutions digitales sur mesure.</p>
+    </div>
+    <div><h4>Navigation</h4><ul><li><a href="#top">Accueil</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#services">Services</a></li><li><a href="#projets">Projets</a></li><li><a href="#apropos">À propos</a></li></ul></div>
+    <div><h4>Retrouvez-moi</h4><ul><li><a href="https://www.linkedin.com/in/thomas-cunin/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.malt.fr/profile/thomascunin1" target="_blank" rel="noopener">Malt</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:thomas.cunin@outlook.fr">thomas.cunin@outlook.fr</a></li><li>Strasbourg, Alsace (Schiltigheim, Illkirch)</li><li>SIRET : 934 612 144 00014</li></ul></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 Thomas Cunin. Tous droits réservés. <a href="/mentions-legales">Mentions légales</a> · <a href="/mentions-legales#confidentialite">Confidentialité</a></span><span>fait avec <svg class="heart" viewBox="0 0 32 28" aria-label="amour"><path d="M16 27 C6 19 0 14 0 8 A8 8 0 0 1 16 5 A8 8 0 0 1 32 8 C32 14 26 19 16 27 Z" fill="#FF5A36"/></svg> à Strasbourg</span></div>
+</footer>
+
+<!-- ================= PROJETS (panneaux plein écran) ================= -->
+<div class="case-wipe" aria-hidden="true"></div>
+<article class="case" id="cas-hodera-site" data-slug="hodera-site" data-kind="realisation" data-c="#FFD23F" data-fonts="family=Schibsted+Grotesk:wght@900&amp;family=Figtree:wght@400;600&amp;family=JetBrains+Mono:wght@400" style="--cc:#FFD23F;--cc-t:var(--ink)" role="dialog" aria-modal="true" aria-labelledby="cas-hodera-site-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 01</b> / 08 · <span>Hodera, le site vitrine</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FF5A36" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-kick">Projet client · site en ligne</p>
+    <h2 class="disp cs-name" id="cas-hodera-site-t" tabindex="-1">Hodera <span class="it">le site vitrine</span></h2>
+    <p class="cs-metier"><span class="it">onboarding, offboarding et livret d&#x27;accueil digital</span></p>
+    <div class="cs-links"><a class="btn sun" href="https://hodera.fr/" target="_blank" rel="noopener">Voir le site en ligne <span class="ar">↗</span></a></div>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/clients/hodera-site-hero.jpg" alt="Page d&#x27;accueil de hodera.fr : titre « Vos collaborateurs accompagnés, du premier au dernier jour. Et même avant. » et illustration au trait d&#x27;une arrivée à l&#x27;accueil" width="1600" height="1000" loading="lazy" decoding="async"></figure>
   </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le métier et le besoin</h3><div class="cs-txt"><p>Hodera est un outil d&#x27;onboarding, d&#x27;offboarding et de livret d&#x27;accueil digital, pour les entreprises qui accueillent salariés, saisonniers, alternants ou intérimaires : restauration, commerce, services, industrie, logistique, BTP.</p><p>Le site doit présenter ce produit à des patrons et des responsables pressés : dire en une phrase ce que fait l&#x27;outil, montrer chaque module, rassurer (rien à installer, hébergé en France) et obtenir des demandes de démo, ou faire essayer la démo live.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>Le parti pris</h3><div class="cs-txt"><p class="cs-big">« Un carnet chaleureux, pas une brochure de logiciel. »</p><p>Des illustrations au trait où des personnages arrivent, sont accueillis et suivent leur parcours. Un fond crème comme du papier, des mots surlignés en jaune dans les titres, et un ton direct qui parle du quotidien : « sans relancer à la main ». Chaque module a sa page, et une démo live permet d&#x27;essayer sans s&#x27;inscrire.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#191919"><span class="dot" aria-hidden="true"></span><b>Encre</b><code>#191919</code><small>Le texte et les boutons</small></li><li style="--s:#56544E"><span class="dot" aria-hidden="true"></span><b>Gris chaud</b><code>#56544E</code><small>Les textes secondaires</small></li><li style="--s:#FAF7EF"><span class="dot" aria-hidden="true"></span><b>Crème</b><code>#FAF7EF</code><small>Le fond de page</small></li><li style="--s:#F1ECE0"><span class="dot" aria-hidden="true"></span><b>Crème foncé</b><code>#F1ECE0</code><small>Les blocs et les bandes</small></li><li style="--s:#B9E4C9"><span class="dot" aria-hidden="true"></span><b>Menthe</b><code>#B9E4C9</code><small>Les pastilles et les accents</small></li><li style="--s:#FFD966"><span class="dot" aria-hidden="true"></span><b>Jaune</b><code>#FFD966</code><small>Le surlignage des titres</small></li><li style="--s:#A8D1F5"><span class="dot" aria-hidden="true"></span><b>Bleu ciel</b><code>#A8D1F5</code><small>Les accents secondaires</small></li><li style="--s:#4A6CDF"><span class="dot" aria-hidden="true"></span><b>Bleu Hodera</b><code>#4A6CDF</code><small>Le logo</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:&#x27;Schibsted Grotesk&#x27;, Helvetica, Arial, sans-serif;--fw:900;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Schibsted Grotesk</b><small>Les titres, très gras</small><p class="smp">Vos collaborateurs accompagnés</p></div></div><div class="cs-font" style="--ff:Figtree, Helvetica, Arial, sans-serif;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Figtree</b><small>Le texte courant et les boutons</small><p class="smp">Du premier au dernier jour. Et même avant.</p></div></div><div class="cs-font" style="--ff:&#x27;JetBrains Mono&#x27;, Menlo, monospace;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>JetBrains Mono</b><small>Les petits détails : adresses, horaires</small><p class="smp">app.hodera.fr</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/clients/hodera-site-parcours.jpg" alt="Page « Un parcours qui guide, étape par étape » de hodera.fr" loading="lazy" decoding="async"><figcaption>Chaque module a sa page : un titre surligné, une illustration, l&#x27;essentiel en quelques lignes.</figcaption></figure><figure class="cs-shot"><img src="/assets/clients/hodera-site-demo-live.jpg" alt="Page « Testez Hodera avec votre entreprise » de hodera.fr" loading="lazy" decoding="async"><figcaption>La démo live : on choisit son secteur et on essaie, sans inscription.</figcaption></figure><figure class="cs-shot"><img src="/assets/clients/hodera-site-deux-cotes.jpg" alt="Section « Deux côtés, un seul outil » de hodera.fr avec une capture mobile et une capture du back-office" loading="lazy" decoding="async"><figcaption>« Deux côtés, un seul outil » : les vraies captures de l&#x27;application, avec des données de démonstration.</figcaption></figure><figure class="cs-shot m"><img src="/assets/clients/hodera-site-mobile.jpg" alt="Version mobile de hodera.fr" loading="lazy" decoding="async"><figcaption>Sur téléphone, le titre reste grand et les deux boutons tombent sous le pouce.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que le site apporte</h3><ol class="cs-gains"><li>On comprend le produit dès la première phrase, sans jargon.</li><li>Chaque module a sa page, pour ceux qui veulent creuser.</li><li>Deux portes d&#x27;entrée : demander une démo, ou essayer tout de suite la démo live.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#realisation/hodera-solution" data-next="hodera-solution" style="--nc:#00766E"><small>Projet suivant →</small><b class="disp">Hodera <span class="it">la solution</span></b><span class="it">application d&#x27;onboarding et d&#x27;offboarding</span></a><div class="cs-cta"><a class="ulink" href="https://hodera.fr/" target="_blank" rel="noopener">Voir le site en ligne ↗</a><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case dk" id="cas-hodera-solution" data-slug="hodera-solution" data-kind="realisation" data-c="#00766E" data-fonts="family=Figtree:wght@400;600" style="--cc:#00766E;--cc-t:var(--cream)" role="dialog" aria-modal="true" aria-labelledby="cas-hodera-solution-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 02</b> / 08 · <span>Hodera, la solution</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-kick">Projet client · application en ligne</p>
+    <h2 class="disp cs-name" id="cas-hodera-solution-t" tabindex="-1">Hodera <span class="it">la solution</span></h2>
+    <p class="cs-metier"><span class="it">application d&#x27;onboarding et d&#x27;offboarding</span></p>
+    <div class="cs-links"><a class="btn sun" href="https://hodera.fr/demo-live" target="_blank" rel="noopener">Tester la démo live <span class="ar">↗</span></a><a class="ulink" href="https://hodera.fr/" target="_blank" rel="noopener">Le site ↗</a></div>
+    <!-- TODO: remplacer par de vraies captures de l'app -->
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/clients/hodera-app-suivi.jpg" alt="Back-office Hodera : suivi des inscrits d&#x27;un parcours, avec l&#x27;avancement de chaque personne (données de démonstration)" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Ce que fait l'application</h3><div class="cs-txt"><p>Hodera organise l&#x27;arrivée et le départ de chaque personne dans l&#x27;entreprise : un parcours à suivre étape par étape, les documents à fournir déposés depuis le téléphone, et le livret d&#x27;accueil de son site.</p><p>Elle sert aux entreprises qui accueillent salariés, saisonniers, alternants, intérimaires ou sous-traitants : en cuisine, en magasin, en agence, à l&#x27;atelier ou sur le chantier. Un parcours par profil et par site, pour que chacun voie ce qui le concerne, au bon moment.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>Deux côtés, un seul outil</h3><div class="cs-txt"><p class="cs-big">« Deux côtés, un seul outil. »</p><div class="cs-sides"><div><b>Côté collaborateur</b><p>Le livret du site, son parcours et ses documents, sur son téléphone, sans rien installer. Il sait toujours quelle est la prochaine étape, et à qui demander.</p></div><div><b>Côté entreprise</b><p>Les parcours, les documents à vérifier, les messages à envoyer, et le suivi : qui vient d&#x27;arriver, qui avance, qui attend une validation, qui a terminé.</p></div></div></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Les modules</h3><ul class="cs-mods"><li><b>Parcours d&#x27;arrivée et de départ</b><span>Pages à lire, consignes à valider, quiz, documents, visite du poste ; et au départ, matériel rendu, accès coupés, avis recueilli.</span></li><li><b>Pièces justificatives</b><span>Permis, CACES, habilitations, pièce d&#x27;identité : déposés en photo, vérifiés, avec leur date de validité surveillée.</span></li><li><b>Livret d&#x27;accueil</b><span>Premier jour, plan, contacts, horaires : le livret de chaque site, ouvert par lien ou QR code, à jour pour tout le monde.</span></li><li><b>Suivi et attestations</b><span>Qui a commencé, qui est en retard, qui attend une validation, sur tous les sites ; une attestation à la fin.</span></li><li><b>Formulaires et quiz</b><span>Demandes, signalements, rapport d&#x27;étonnement, et quiz pour vérifier l&#x27;essentiel.</span></li><li><b>Notifications</b><span>Un message à tout un site ou à un groupe, sur le téléphone ou par e-mail.</span></li><li><b>Plusieurs sites</b><span>Contenus communs, droits par site, suivi de chaque équipe.</span></li></ul></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">04</span>Côté collaborateur, sur le téléphone</h3><div><p class="cs-note">Tout s&#x27;ouvre dans le navigateur du téléphone : pas d&#x27;application à installer. Captures publiées sur hodera.fr, avec des données de démonstration.</p><!-- TODO: remplacer par de vraies captures de l'app --><div class="cs-shots"><figure class="cs-shot m"><img src="/assets/clients/hodera-app-mobile-livret.jpg" alt="Livret d&#x27;accueil Hodera sur téléphone" loading="lazy" decoding="async"><figcaption>Le livret d&#x27;accueil du site : recherche, mises en avant, thèmes.</figcaption></figure><figure class="cs-shot m"><img src="/assets/clients/hodera-app-mobile-parcours.jpg" alt="Parcours d&#x27;intégration Hodera sur téléphone, 3 étapes sur 9" loading="lazy" decoding="async"><figcaption>Le parcours : ce qui est fait, ce qui attend, la prochaine étape.</figcaption></figure><figure class="cs-shot m"><img src="/assets/clients/hodera-app-mobile-quiz.jpg" alt="Quiz Hodera sur téléphone" loading="lazy" decoding="async"><figcaption>Un quiz pour vérifier l&#x27;essentiel, directement dans le parcours.</figcaption></figure></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Côté entreprise, le back-office</h3><div><!-- TODO: remplacer par de vraies captures de l'app --><div class="cs-shots"><figure class="cs-shot"><img src="/assets/clients/hodera-app-editeur.jpg" alt="Éditeur de parcours Hodera" loading="lazy" decoding="async"><figcaption>L&#x27;éditeur de parcours : les étapes rangées par moment, avant l&#x27;arrivée, le premier jour, la première semaine.</figcaption></figure><figure class="cs-shot"><img src="/assets/clients/hodera-app-documents.jpg" alt="Onglet documents à suivre du back-office Hodera" loading="lazy" decoding="async"><figcaption>Les documents à vérifier, expirés ou bientôt expirés, au même endroit.</figcaption></figure></div></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>En pratique</h3><ol class="cs-gains"><li>Rien à installer : le navigateur du téléphone suffit.</li><li>Hébergé en France : données et fichiers chez OVHcloud.</li><li>RGPD : contrat de sous-traitance fourni.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#realisation/hypnosez" data-next="hypnosez" style="--nc:#00766E"><small>Projet suivant →</small><b class="disp">Hypnosez</b><span class="it">psychologue &amp; hypnothérapeute à Barr (67)</span></a><div class="cs-cta"><a class="ulink" href="https://hodera.fr/demo-live" target="_blank" rel="noopener">Tester la démo live ↗</a><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case dk" id="cas-hypnosez" data-slug="hypnosez" data-kind="realisation" data-c="#00766E" data-fonts="family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=Karla:wght@400;500" style="--cc:#00766E;--cc-t:var(--cream)" role="dialog" aria-modal="true" aria-labelledby="cas-hypnosez-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 03</b> / 08 · <span>Hypnosez</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-kick">Projet client · site en ligne</p>
+    <h2 class="disp cs-name" id="cas-hypnosez-t" tabindex="-1">Hypnosez</h2>
+    <p class="cs-metier"><span class="it">psychologue &amp; hypnothérapeute à Barr (67)</span></p>
+    <div class="cs-links"><a class="btn sun" href="https://hypnosez.com/" target="_blank" rel="noopener">Voir le site en ligne <span class="ar">↗</span></a></div>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/clients/hypnosez-hero.jpg" alt="Page d&#x27;accueil de hypnosez.com : logo avec un papillon, titre « Retrouvez votre équilibre intérieur » et vidéo d&#x27;ambiance" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le métier et le besoin</h3><div class="cs-txt"><p>Gaëlle Crema Wengert est psychologue et hypnothérapeute à Barr. Elle reçoit enfants (dès 6 ans), adolescents et adultes, et propose la téléconsultation sur demande.</p><p>Les personnes qui arrivent sur son site traversent souvent une période difficile. Le site doit les accueillir avec douceur, dire dans quelles situations elle peut les accompagner (anxiété, confiance en soi, arrêt du tabac, épreuves de vie…), expliquer comment se passe une séance, et permettre de prendre rendez-vous en ligne.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>Le parti pris</h3><div class="cs-txt"><p class="cs-big">« Un site qui respire. »</p><p>Beaucoup d&#x27;espace, des verts doux sur un blanc cassé, des titres fins avec un mot en italique, une vidéo d&#x27;ambiance en haut de page et un papillon dans le logo. Rien ne crie : on lit à son rythme, comme en séance.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#323833"><span class="dot" aria-hidden="true"></span><b>Vert-de-gris</b><code>#323833</code><small>Le texte et les boutons</small></li><li style="--s:#505A53"><span class="dot" aria-hidden="true"></span><b>Vert ardoise</b><code>#505A53</code><small>Les textes secondaires</small></li><li style="--s:#81937F"><span class="dot" aria-hidden="true"></span><b>Sauge</b><code>#81937F</code><small>Les accents, le bloc « Un doute ? »</small></li><li style="--s:#F2F3EE"><span class="dot" aria-hidden="true"></span><b>Blanc cassé</b><code>#F2F3EE</code><small>Le fond de page</small></li><li style="--s:#ECEAE0"><span class="dot" aria-hidden="true"></span><b>Lin</b><code>#ECEAE0</code><small>Les cartes et les bandes</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:&#x27;Cormorant Garamond&#x27;, Georgia, serif;--fw:300;--fs:italic"><span class="aa" aria-hidden="true">Aa</span><div><b>Cormorant Garamond</b><small>Les titres, fins, avec un mot en italique</small><p class="smp">équilibre intérieur</p></div></div><div class="cs-font" style="--ff:Karla, Helvetica, Arial, sans-serif;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Karla</b><small>Le texte courant, simple et lisible</small><p class="smp">Prendre rendez-vous</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/clients/hypnosez-besoins.jpg" alt="Section « Vos besoins » : cartes Anxiété &amp; stress, Confiance en soi, Enfants &amp; adolescents, Arrêt du tabac, Épreuves de vie" loading="lazy" decoding="async"><figcaption>Les situations accompagnées, présentées en cartes calmes.</figcaption></figure><figure class="cs-shot"><img src="/assets/clients/hypnosez-seance.jpg" alt="Section « Votre séance » en trois étapes" loading="lazy" decoding="async"><figcaption>La séance expliquée pas à pas, de la première rencontre aux outils.</figcaption></figure><figure class="cs-shot m"><img src="/assets/clients/hypnosez-mobile.jpg" alt="Version mobile de hypnosez.com" loading="lazy" decoding="async"><figcaption>Sur téléphone, le texte garde de la place pour respirer.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que le site apporte</h3><ol class="cs-gains"><li>On comprend en quelques lignes à qui s&#x27;adresse l&#x27;accompagnement.</li><li>Le bouton « Prendre RDV » est présent dès le haut de page.</li><li>Les questions fréquentes répondent aux doutes avant le premier pas.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#realisation/cleantacaisse" data-next="cleantacaisse" style="--nc:#FF9EC7"><small>Projet suivant →</small><b class="disp">CleanTaCaisse</b><span class="it">nettoyage intérieur auto à domicile</span></a><div class="cs-cta"><a class="ulink" href="https://hypnosez.com/" target="_blank" rel="noopener">Voir le site en ligne ↗</a><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case" id="cas-cleantacaisse" data-slug="cleantacaisse" data-kind="realisation" data-c="#FF9EC7" data-fonts="family=Space+Grotesk:wght@700&amp;family=Manrope:wght@400;600" style="--cc:#FF9EC7;--cc-t:var(--ink)" role="dialog" aria-modal="true" aria-labelledby="cas-cleantacaisse-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 04</b> / 08 · <span>CleanTaCaisse</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-kick">Projet client · site en ligne</p>
+    <h2 class="disp cs-name" id="cas-cleantacaisse-t" tabindex="-1">CleanTaCaisse</h2>
+    <p class="cs-metier"><span class="it">nettoyage intérieur auto à domicile</span></p>
+    <div class="cs-links"><a class="btn sun" href="https://cleantacaisse67.fr/" target="_blank" rel="noopener">Voir le site en ligne <span class="ar">↗</span></a></div>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/clients/cleantacaisse-hero.jpg" alt="Page d&#x27;accueil de cleantacaisse67.fr : fond sombre, titre « L&#x27;art du détail » avec le mot détail en rose néon" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le métier et le besoin</h3><div class="cs-txt"><p>CleanTaCaisse nettoie l&#x27;intérieur des voitures directement chez le client, à domicile ou au bureau, autour de Brumath, Strasbourg et alentours.</p><p>Le site doit faire comprendre le service en un coup d&#x27;œil (« je viens à vous »), montrer le résultat, présenter les formules et faire réserver.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>Le parti pris</h3><div class="cs-txt"><p class="cs-big">« L&#x27;art du détail, en noir et rose néon. »</p><p>Un fond sombre comme un habitacle, des titres en capitales bien grasses avec un mot en rose néon, des cartes discrètes et un curseur avant / après pour voir la différence. Le ton est direct, comme le service.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#0E0E10"><span class="dot" aria-hidden="true"></span><b>Noir</b><code>#0E0E10</code><small>Le fond de page</small></li><li style="--s:#1F1F22"><span class="dot" aria-hidden="true"></span><b>Anthracite</b><code>#1F1F22</code><small>Les cartes</small></li><li style="--s:#FF7CF5"><span class="dot" aria-hidden="true"></span><b>Rose néon</b><code>#FF7CF5</code><small>Les mots clés et les boutons</small></li><li style="--s:#BF81FF"><span class="dot" aria-hidden="true"></span><b>Violet</b><code>#BF81FF</code><small>Les accents secondaires</small></li><li style="--s:#F9F5F8"><span class="dot" aria-hidden="true"></span><b>Blanc rosé</b><code>#F9F5F8</code><small>Le texte</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:&#x27;Space Grotesk&#x27;, Helvetica, Arial, sans-serif;--fw:700;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Space Grotesk</b><small>Les titres en capitales</small><p class="smp">L&#x27;ART DU DÉTAIL</p></div></div><div class="cs-font" style="--ff:Manrope, Helvetica, Arial, sans-serif;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Manrope</b><small>Le texte courant</small><p class="smp">Votre intérieur comme neuf, sans contraintes.</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/clients/cleantacaisse-avant-apres.jpg" alt="Section « Comme neuf » avec un comparateur avant / après sur une banquette arrière" loading="lazy" decoding="async"><figcaption>Avant / après : on fait glisser le curseur pour voir la différence.</figcaption></figure><figure class="cs-shot"><img src="/assets/clients/cleantacaisse-expertise.jpg" alt="Section « L&#x27;expertise du détail » : nettoyage habitacle et détails" loading="lazy" decoding="async"><figcaption>Chaque prestation : une photo, une liste claire de ce qui est fait.</figcaption></figure><figure class="cs-shot m"><img src="/assets/clients/cleantacaisse-mobile.jpg" alt="Version mobile de cleantacaisse67.fr" loading="lazy" decoding="async"><figcaption>Sur téléphone, les quatre promesses s&#x27;empilent avant les boutons.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que le site apporte</h3><ol class="cs-gains"><li>Le service est clair dès la première ligne : nettoyage intérieur, chez vous.</li><li>Le curseur avant / après montre le travail sans long discours.</li><li>Formules et réservation sont accessibles depuis le haut de page.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#etude/le-cocon" data-next="le-cocon" style="--nc:#FF9EC7"><small>Projet suivant →</small><b class="disp">Le Cocon</b><span class="it">massage bien-être</span></a><div class="cs-cta"><a class="ulink" href="https://cleantacaisse67.fr/" target="_blank" rel="noopener">Voir le site en ligne ↗</a><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case" id="cas-le-cocon" data-slug="le-cocon" data-kind="etude" data-c="#FF9EC7" data-fonts="family=Instrument+Serif:ital@0;1" style="--cc:#FF9EC7;--cc-t:var(--ink)" role="dialog" aria-modal="true" aria-labelledby="cas-le-cocon-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 05</b> / 08 · <span>Le Cocon</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-fict">Entreprise fictive · étude de design réalisée en autonomie, non commandée.</p>
+    <h2 class="disp cs-name" id="cas-le-cocon-t" tabindex="-1">Le Cocon</h2>
+    <p class="cs-metier"><span class="it">massage bien-être</span></p>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/etudes/le-cocon-hero.jpg" alt="Maquette Le Cocon : un grand cadre de fenêtre en bois, derrière lequel des collines baignées de lumière dorée, et le titre « Un espace pour lâcher prise. »" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le point de départ</h3><div class="cs-txt"><p>Un salon de massage doit rassurer avant même le premier rendez-vous. La personne qui arrive sur le site veut sentir l&#x27;ambiance, savoir quels massages sont proposés et combien ça coûte, puis réserver sans chercher.</p><p>Le site doit donc être calme, clair, et garder le bouton « Réserver » toujours à portée de main.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>L'idée</h3><div class="cs-txt"><p class="cs-big">« Une fenêtre sur le calme. »</p><p>Un grand cadre de fenêtre en bois, arrondi comme celui d&#x27;une cabane, reste net au premier plan. Derrière, le paysage change en fondu : lumière dorée, eau calme, forêt profonde, aube douce. On respire avant même de lire. La même arche revient ensuite sur les cartes des massages et sur la photo de la salle.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#F3ECE3"><span class="dot" aria-hidden="true"></span><b>Sable</b><code>#F3ECE3</code><small>Le fond, chaud comme du papier</small></li><li style="--s:#B7795A"><span class="dot" aria-hidden="true"></span><b>Terre cuite</b><code>#B7795A</code><small>Les mots en italique, les détails</small></li><li style="--s:#3B2A22"><span class="dot" aria-hidden="true"></span><b>Brun</b><code>#3B2A22</code><small>Le texte et les boutons</small></li><li style="--s:#8A9A7B"><span class="dot" aria-hidden="true"></span><b>Sauge</b><code>#8A9A7B</code><small>Le badge et le bloc « accueil »</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:&#x27;Instrument Serif&#x27;, Georgia, serif;--fw:400;--fs:italic"><span class="aa" aria-hidden="true">Aa</span><div><b>Instrument Serif</b><small>Le logo et tous les titres, en italique pour les mots doux</small><p class="smp">Un espace pour lâcher prise.</p></div></div><div class="cs-font" style="--ff:-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Police système</b><small>Les petits textes, les boutons, les étiquettes</small><p class="smp">Réserver un massage</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/etudes/le-cocon-foret.jpg" alt="La même fenêtre, ambiance forêt profonde" loading="lazy" decoding="async"><figcaption>Les ambiances changent toutes les 7 s, ou d&#x27;un clic sur les étiquettes en bas.</figcaption></figure><figure class="cs-shot"><img src="/assets/etudes/le-cocon-carte.jpg" alt="Trois cartes en arche : Californien, Lomi-Lomi, Ayurvédique" loading="lazy" decoding="async"><figcaption>La carte des massages reprend la forme de la fenêtre.</figcaption></figure><figure class="cs-shot"><img src="/assets/etudes/le-cocon-accueil.jpg" alt="Section « Qui suis-je ? » avec la photo de la salle de massage dans une arche en bois" loading="lazy" decoding="async"><figcaption>La salle en photo, une phrase simple : on sait où l&#x27;on met les pieds.</figcaption></figure><figure class="cs-shot m"><img src="/assets/etudes/le-cocon-mobile.jpg" alt="Version mobile de la maquette Le Cocon" loading="lazy" decoding="async"><figcaption>Sur téléphone, la fenêtre s&#x27;allonge et les ambiances passent en grille.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que ça apporte au métier</h3><ol class="cs-gains"><li>On sent l&#x27;ambiance du salon avant d&#x27;y entrer.</li><li>Les tarifs et le bouton « Réserver » ne sont jamais loin.</li><li>La carte-cadeau a sa propre place, pour ceux qui veulent offrir.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#etude/atelier-chene" data-next="atelier-chene" style="--nc:#FFD23F"><small>Projet suivant →</small><b class="disp">Atelier Chêne</b><span class="it">cuisines sur mesure</span></a><div class="cs-cta"><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case" id="cas-atelier-chene" data-slug="atelier-chene" data-kind="etude" data-c="#FFD23F" data-fonts="family=Archivo+Black&amp;family=Cormorant+Garamond:ital,wght@1,400&amp;family=Inter:wght@400;500" style="--cc:#FFD23F;--cc-t:var(--ink)" role="dialog" aria-modal="true" aria-labelledby="cas-atelier-chene-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 06</b> / 08 · <span>Atelier Chêne</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FF5A36" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-fict">Entreprise fictive · étude de design réalisée en autonomie, non commandée.</p>
+    <h2 class="disp cs-name" id="cas-atelier-chene-t" tabindex="-1">Atelier Chêne</h2>
+    <p class="cs-metier"><span class="it">cuisines sur mesure</span></p>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/etudes/atelier-chene-hero.jpg" alt="Maquette Atelier Chêne : le mot CUISINES en lettres géantes, découpé sur la photo d&#x27;une cuisine en bois, au-dessus de la même photo en grand" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le point de départ</h3><div class="cs-txt"><p>Une cuisine, c&#x27;est un gros achat qu&#x27;on imagine longtemps. Avant d&#x27;appeler, on veut voir beaucoup de réalisations, être sûr que le sur-mesure reste possible avec son budget, et savoir où aller toucher les matières.</p><p>Le site doit donc ressembler à un beau catalogue, et mener tout droit vers le showroom.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>L'idée</h3><div class="cs-txt"><p class="cs-big">« Le mot géant, la photo dedans. »</p><p>Le mot CUISINES occupe toute la largeur de l&#x27;écran et laisse voir une cuisine à travers ses lettres, comme une couverture de magazine. Plus bas, les réalisations sont posées sur un tambour qui tourne : on les fait défiler à la molette, au doigt ou avec les flèches, et la photo de face s&#x27;affiche en grand.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#F7F3EE"><span class="dot" aria-hidden="true"></span><b>Crème</b><code>#F7F3EE</code><small>Le fond de page</small></li><li style="--s:#EFE9E1"><span class="dot" aria-hidden="true"></span><b>Pierre</b><code>#EFE9E1</code><small>Le fond des réalisations</small></li><li style="--s:#2A211B"><span class="dot" aria-hidden="true"></span><b>Brun profond</b><code>#2A211B</code><small>Le texte, le pied de page</small></li><li style="--s:#B08A57"><span class="dot" aria-hidden="true"></span><b>Laiton</b><code>#B08A57</code><small>Les mots en italique, les points</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:&#x27;Archivo Black&#x27;, &#x27;Arial Black&#x27;, sans-serif;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Archivo Black</b><small>Le mot géant et les titres</small><p class="smp">CUISINES</p></div></div><div class="cs-font" style="--ff:&#x27;Cormorant Garamond&#x27;, Georgia, serif;--fw:400;--fs:italic"><span class="aa" aria-hidden="true">Aa</span><div><b>Cormorant Garamond</b><small>Les petites touches élégantes</small><p class="smp">et tous les budgets.</p></div></div><div class="cs-font" style="--ff:Inter, Helvetica, Arial, sans-serif;--fw:400;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Inter</b><small>Le texte courant</small><p class="smp">Cuisines équipées et dressings sur mesure</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/etudes/atelier-chene-univers.jpg" alt="Deux grandes cartes photo : cuisines équipées sur mesure, dressings et rangements" loading="lazy" decoding="async"><figcaption>Deux univers, deux grandes cartes : les cuisines et les dressings.</figcaption></figure><figure class="cs-shot"><img src="/assets/etudes/atelier-chene-tambour.jpg" alt="Les réalisations présentées sur un tambour 3D, avec la légende « Dressing sous pente »" loading="lazy" decoding="async"><figcaption>Le tambour : la photo de face est nette, les autres s&#x27;inclinent et s&#x27;assombrissent.</figcaption></figure><figure class="cs-shot m"><img src="/assets/etudes/atelier-chene-mobile.jpg" alt="Version mobile de la maquette Atelier Chêne" loading="lazy" decoding="async"><figcaption>Sur téléphone, le mot passe sur deux lignes et le tambour se tourne au doigt.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que ça apporte au métier</h3><ol class="cs-gains"><li>Les réalisations sont mises en avant comme dans un catalogue.</li><li>« Pour toutes les envies et tous les budgets » est dit dès le haut de page.</li><li>La visite se termine sur le showroom et la prise de rendez-vous.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#etude/jardin-flottant" data-next="jardin-flottant" style="--nc:#00766E"><small>Projet suivant →</small><b class="disp">Jardin Flottant</b><span class="it">paysagiste</span></a><div class="cs-cta"><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case dk" id="cas-jardin-flottant" data-slug="jardin-flottant" data-kind="etude" data-c="#00766E" data-fonts="family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@500" style="--cc:#00766E;--cc-t:var(--cream)" role="dialog" aria-modal="true" aria-labelledby="cas-jardin-flottant-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 07</b> / 08 · <span>Jardin Flottant</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-fict">Entreprise fictive · étude de design réalisée en autonomie, non commandée.</p>
+    <h2 class="disp cs-name" id="cas-jardin-flottant-t" tabindex="-1">Jardin Flottant</h2>
+    <p class="cs-metier"><span class="it">paysagiste</span></p>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/etudes/jardin-flottant-hero.jpg" alt="Maquette Jardin Flottant : une île de jardin flotte dans un ciel brumeux, avec un érable rouge, et le titre « Votre jardin, comme nulle part ailleurs »" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le point de départ</h3><div class="cs-txt"><p>Un paysagiste vend quelque chose qu&#x27;on ne voit pas encore : le futur jardin. Le site doit faire rêver, montrer tout ce que l&#x27;entreprise sait faire (jardins, terrasses, bassins, piscines) et donner envie de demander une étude.</p><p>Une simple liste de prestations ne suffit pas : il faut une petite histoire.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>L'idée</h3><div class="cs-txt"><p class="cs-big">« L&#x27;île flottante. »</p><p>Une île de jardin flotte dans un ciel de brume. En faisant défiler, on plonge dedans, deux petits rochers passent devant les yeux, puis on arrive au niveau du sol. Là, quatre points vert citron montrent les métiers dans le décor : jardins, terrasses, bassins, piscines et spas.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#E7EBE8"><span class="dot" aria-hidden="true"></span><b>Brume</b><code>#E7EBE8</code><small>Le ciel, le fond</small></li><li style="--s:#F6F7F4"><span class="dot" aria-hidden="true"></span><b>Papier</b><code>#F6F7F4</code><small>Le panneau des réalisations</small></li><li style="--s:#10291A"><span class="dot" aria-hidden="true"></span><b>Vert forêt</b><code>#10291A</code><small>Le texte et les titres</small></li><li style="--s:#2C4434"><span class="dot" aria-hidden="true"></span><b>Vert mousse</b><code>#2C4434</code><small>Les textes secondaires</small></li><li style="--s:#C6F35C"><span class="dot" aria-hidden="true"></span><b>Citron</b><code>#C6F35C</code><small>Les étiquettes et les points</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:&#x27;Inter Tight&#x27;, Helvetica, Arial, sans-serif;--fw:500;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Inter Tight</b><small>Les titres et le texte, serrés et nets</small><p class="smp">Votre jardin, comme nulle part ailleurs</p></div></div><div class="cs-font" style="--ff:&#x27;JetBrains Mono&#x27;, Menlo, monospace;--fw:500;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>JetBrains Mono</b><small>Les petites étiquettes, comme sur un plan</small><p class="smp">JARDINS · TERRASSES · BASSINS</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/etudes/jardin-flottant-vision.jpg" alt="Écran de brume avec la phrase « Nous dessinons des jardins qui vous ressemblent »" loading="lazy" decoding="async"><figcaption>La plongée : on traverse la brume et la phrase sort du flou.</figcaption></figure><figure class="cs-shot"><img src="/assets/etudes/jardin-flottant-sol.jpg" alt="Vue au niveau du sol avec quatre étiquettes : jardins, terrasses, bassins, piscines et spas" loading="lazy" decoding="async"><figcaption>Au sol : un point citron par métier, posé dans le jardin.</figcaption></figure><figure class="cs-shot"><img src="/assets/etudes/jardin-flottant-realisations.jpg" alt="Trois cartes de réalisations : jardin contemporain, piscine naturelle, terrasse bois" loading="lazy" decoding="async"><figcaption>Le panneau final : trois réalisations qui s&#x27;inclinent au survol.</figcaption></figure><figure class="cs-shot m"><img src="/assets/etudes/jardin-flottant-mobile.jpg" alt="Version mobile de la maquette Jardin Flottant" loading="lazy" decoding="async"><figcaption>Sur téléphone, le titre passe sur deux lignes, l&#x27;île reste au centre.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que ça apporte au métier</h3><ol class="cs-gains"><li>La visite raconte une histoire : on a envie d&#x27;aller jusqu&#x27;au bout.</li><li>Les quatre métiers sont montrés dans le décor, pas dans une liste.</li><li>Le contact arrive au moment où l&#x27;envie est là.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#etude/monolithe" data-next="monolithe" style="--nc:#FF5A36"><small>Projet suivant →</small><b class="disp">Monolithe</b><span class="it">salles de bain</span></a><div class="cs-cta"><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
+<article class="case" id="cas-monolithe" data-slug="monolithe" data-kind="etude" data-c="#FF5A36" data-fonts="family=Inter:wght@400;700&amp;family=Chakra+Petch:wght@700" style="--cc:#FF5A36;--cc-t:var(--ink)" role="dialog" aria-modal="true" aria-labelledby="cas-monolithe-t" hidden>
+  <div class="cs-bar"><span class="cs-crumb"><b>Projet 08</b> / 08 · <span>Monolithe</span></span><button class="cs-close" type="button">Fermer <span aria-hidden="true">✕</span></button></div>
+  <header class="cs-head">
+    <svg class="cs-blob" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FFD23F" stroke="#141414" stroke-width="1.5"/></svg>
+    <p class="cs-fict">Entreprise fictive · étude de design réalisée en autonomie, non commandée.</p>
+    <h2 class="disp cs-name" id="cas-monolithe-t" tabindex="-1">Monolithe</h2>
+    <p class="cs-metier"><span class="it">salles de bain</span></p>
+    <figure class="cs-hero"><span class="tp" aria-hidden="true"></span><img src="/assets/etudes/monolithe-hero.jpg" alt="Maquette Monolithe : de nuit, une niche de douche en pierre claire éclairée de l&#x27;intérieur, posée sur une eau lisse, et le titre « La salle de bain, taillée dans la pierre. »" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+  </header>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">01</span>Le point de départ</h3><div class="cs-txt"><p>Refaire sa salle de bain fait un peu peur : la poussière, le budget, le résultat. Avant d&#x27;appeler, on veut voir un avant/après, sentir que l&#x27;entreprise est sérieuse et savoir que le devis est gratuit.</p><p>Le site doit inspirer confiance et mener, sans détour, vers la demande de devis.</p></div></section>
+  <section class="cs-sec cs-idea"><h3 class="cs-h"><span class="n">02</span>L'idée</h3><div class="cs-txt"><p class="cs-big">« Le monolithe sur l&#x27;eau, la nuit. »</p><p>Une niche de douche en pierre claire, éclairée de l&#x27;intérieur, posée au milieu d&#x27;une eau parfaitement lisse. En faisant défiler, la scène change (une vasque, un mur de carrelage, un sol) et un index sur la gauche montre où l&#x27;on se trouve. Plus bas, la page s&#x27;éclaire pour les prestations et l&#x27;avant/après.</p></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">03</span>Couleurs</h3><ul class="cs-swatches"><li style="--s:#08111E"><span class="dot" aria-hidden="true"></span><b>Bleu nuit</b><code>#08111E</code><small>Le fond du haut de page</small></li><li style="--s:#E9DFCF"><span class="dot" aria-hidden="true"></span><b>Pierre</b><code>#E9DFCF</code><small>Les titres sur la nuit</small></li><li style="--s:#F0A94B"><span class="dot" aria-hidden="true"></span><b>Ambre</b><code>#F0A94B</code><small>La lumière, les mots forts</small></li><li style="--s:#F3EFE8"><span class="dot" aria-hidden="true"></span><b>Papier</b><code>#F3EFE8</code><small>Les sections claires</small></li><li style="--s:#141A22"><span class="dot" aria-hidden="true"></span><b>Encre</b><code>#141A22</code><small>Le texte sur fond clair</small></li></ul></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">04</span>Typographie</h3><div class="cs-fonts"><div class="cs-font" style="--ff:Inter, Helvetica, Arial, sans-serif;--fw:700;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Inter</b><small>Les titres en capitales et le texte</small><p class="smp">LA SALLE DE BAIN</p></div></div><div class="cs-font" style="--ff:&#x27;Chakra Petch&#x27;, Helvetica, Arial, sans-serif;--fw:700;--fs:normal"><span class="aa" aria-hidden="true">Aa</span><div><b>Chakra Petch</b><small>Les petites étiquettes : menu, index, boutons</small><p class="smp">DEVIS GRATUIT</p></div></div></div></section>
+  <section class="cs-sec cs-wide"><h3 class="cs-h"><span class="n">05</span>Mise en page et mouvement</h3><div class="cs-shots"><figure class="cs-shot"><img src="/assets/etudes/monolithe-vasque.jpg" alt="Deuxième scène : une vasque en pierre posée sur l&#x27;eau, titre « Complète ou partielle. »" loading="lazy" decoding="async"><figcaption>Quatre scènes, même ambiance : on change de pièce en faisant défiler.</figcaption></figure><figure class="cs-shot"><img src="/assets/etudes/monolithe-avant-apres.jpg" alt="Comparateur avant / après d&#x27;une même salle de bain" loading="lazy" decoding="async"><figcaption>Le curseur avant / après : on le fait glisser, la baignoire devient douche.</figcaption></figure><figure class="cs-shot m"><img src="/assets/etudes/monolithe-mobile.jpg" alt="Version mobile de la maquette Monolithe" loading="lazy" decoding="async"><figcaption>Sur téléphone, l&#x27;index disparaît et le titre passe sur plusieurs lignes.</figcaption></figure></div></section>
+  <section class="cs-sec"><h3 class="cs-h"><span class="n">06</span>Ce que ça apporte au métier</h3><ol class="cs-gains"><li>L&#x27;avant/après montre le résultat mieux qu&#x27;un long texte.</li><li>« Devis gratuit » et les horaires sont visibles partout.</li><li>L&#x27;ambiance soignée donne confiance avant le premier appel.</li></ol></section>
+  <footer class="cs-foot"><a class="cs-next" href="#realisation/hodera-site" data-next="hodera-site" style="--nc:#FFD23F"><small>Projet suivant →</small><b class="disp">Hodera <span class="it">le site vitrine</span></b><span class="it">onboarding, offboarding et livret d&#x27;accueil digital</span></a><div class="cs-cta"><a class="btn" href="#contact" data-contact>Parlons de votre idée <span class="ar">→</span></a></div></footer>
+</article>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" aria-label="Présentation">
-      <div class="badge">
-        <span class="badge-dot" aria-hidden="true"></span>
-        <span>Disponible pour vos projets</span>
-      </div>
-      <div class="hero-photo">
-        <img
-          src="/moi.png"
-          alt="Thomas Cunin, développeur web freelance à Strasbourg"
-          width="200"
-          height="200"
-          loading="eager"
-        />
-      </div>
-      <div class="headline-wrapper">
-        <h1 class="font-heading headline">
-          <span class="headline-line">DÉVELOPPEUR WEB</span>
-          <span class="headline-line">
-            <span>À&nbsp;</span><span class="gradient-text">STRASBOURG</span>
-          </span>
-        </h1>
-      </div>
-      <p class="hero-subtitle">
-        <strong>"Donnez vie à vos projets web avec une expertise Fullstack de pointe."</strong><br/>
-        Développeur freelance à Strasbourg, j'accompagne les entreprises et créateurs dans la conception de solutions sur mesure, performantes et évolutives. Du site vitrine à l'application métier complexe, transformons vos idées en réalité numérique.
-      </p>
-    </section>
-
-    <div class="divider" role="separator"></div>
-
-    <!-- Technologies Section -->
-    <section class="section technologies" id="expertise" aria-label="Stack technique et expertise">
-      <div class="section-header">
-        <span class="section-label">Stack technique</span>
-        <h2 class="font-heading section-title">MES TECHNOLOGIES</h2>
-        <p class="section-subtitle">
-          Les outils et frameworks que je maîtrise pour créer vos sites web et
-          applications sur mesure.
-        </p>
-      </div>
-      <div class="tech-grid" role="list">
-        <div class="tech-row">
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path></svg>
-            <span>Tailwind CSS</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg>
-            <span>Node.js</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path></svg>
-            <span>React</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E91E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
-            <span>Payload CMS</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1E2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path></svg>
-            <span>Next.js</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>
-            <span>JavaScript</span>
-          </div>
-        </div>
-        <div class="tech-row">
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <span>PHP</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E91E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>
-            <span>Symfony</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
-            <span>DevOps</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.315 8.685a.98.98 0 0 1 .837-.276c.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.61a2.404 2.404 0 0 1 1.705-.707 2.402 2.402 0 0 1 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg>
-            <span>Extensions Web</span>
-          </div>
-          <div class="tech-pill" role="listitem">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg>
-            <span>Intégration API</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider" role="separator"></div>
-
-    <!-- Services Section -->
-    <section class="section services" id="services" aria-label="Mes services de développement web">
-      <div class="section-header">
-        <span class="section-label">Mes services</span>
-        <h2 class="font-heading section-title">CE QUE JE FAIS</h2>
-        <p class="section-subtitle">
-          Des prestations de développement web sur mesure pour les entreprises, les associations ou les particuliers.
-        </p>
-      </div>
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon" style="background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(233,30,140,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </div>
-          <h3 class="font-heading service-title">CRÉATION DE SITES WEB</h3>
-          <p class="service-desc">
-            Conception et développement de sites vitrines et applications web. Chaque projet est optimisé pour le
-            référencement naturel (SEO) et pensé pour convertir vos visiteurs en
-            clients.
-          </p>
-          <div class="service-tags">
-            <span class="tag">React</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">Symfony</span>
-          </div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" style="background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(233,30,140,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg>
-          </div>
-          <h3 class="font-heading service-title">INTÉGRATION API</h3>
-          <p class="service-desc">
-            <strong>Automatisez et connectez vos outils.</strong> Gagnez en productivité en connectant vos outils (Stripe, CRM, Mailing) au cœur de votre écosystème web. Moins de saisie manuelle, plus d'efficacité.
-          </p>
-          <div class="service-tags">
-            <span class="tag">REST</span>
-            <span class="tag">GraphQL</span>
-            <span class="tag">Webhook</span>
-          </div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" style="background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(233,30,140,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E91E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
-          </div>
-          <h3 class="font-heading service-title">DEVOPS &amp; DÉPLOIEMENT</h3>
-          <p class="service-desc">
-            Mise en place de pipelines CI/CD, conteneurisation Docker,
-            hébergement cloud et monitoring. Vos applications web restent
-            rapides, fiables et sécurisées en production.
-          </p>
-          <div class="service-tags">
-            <span class="tag">Docker</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">AWS</span>
-          </div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" style="background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(233,30,140,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.315 8.685a.98.98 0 0 1 .837-.276c.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.61a2.404 2.404 0 0 1 1.705-.707 2.402 2.402 0 0 1 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg>
-          </div>
-          <h3 class="font-heading service-title">EXTENSIONS NAVIGATEUR</h3>
-          <p class="service-desc">
-            <strong>Outils de productivité sur mesure.</strong> Optimisez le quotidien de vos équipes avec des extensions Chrome dédiées à l'automatisation de vos tâches récurrentes.
-          </p>
-          <div class="service-tags">
-            <span class="tag">Chrome</span>
-            <span class="tag">Manifest V3</span>
-            <span class="tag">JS</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="divider" role="separator"></div>
-
-    <!-- Projects Section -->
-    <section class="section projects" id="projets" aria-label="Types de projets réalisés">
-      <div class="section-header">
-        <span class="section-label">Vos projets, mes solutions</span>
-        <h2 class="font-heading section-title">CHAQUE PROJET EST UNIQUE</h2>
-        <p class="section-subtitle">
-          Quel que soit votre besoin, je m'adapte pour concevoir la solution
-          technique la plus pertinente. Voici les types de projets que je
-          réalise au quotidien.
-        </p>
-      </div>
-      <div class="projects-grid">
-        <article class="project-type-card">
-          <div class="project-type-icon" style="background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(233,30,140,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
-          </div>
-          <h3 class="font-heading project-type-title">SOLUTION COMPLÈTE À CONTENU MANAGÉ</h3>
-          <p class="project-type-desc">
-            Un site ou une application clé en main avec un back-office intuitif
-            pour gérer vos contenus en toute autonomie. J'utilise Payload CMS pour vous offrir une interface d'administration ultra-simple et 100% personnalisée, loin des usines à gaz classiques.
-          </p>
-          <div class="service-tags">
-            <span class="tag">Payload CMS</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">Headless</span>
-          </div>
-        </article>
-        <article class="project-type-card">
-          <div class="project-type-icon" style="background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(233,30,140,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
-          </div>
-          <h3 class="font-heading project-type-title">APPLICATION WEB &amp; PWA</h3>
-          <p class="project-type-desc">
-            <strong>L'expérience d'une application mobile, sans les contraintes des stores.</strong> Offrez à vos utilisateurs une interface fluide, rapide et accessible hors connexion, directement depuis leur navigateur.
-          </p>
-          <div class="service-tags">
-            <span class="tag">React</span>
-            <span class="tag">PWA</span>
-            <span class="tag">Offline</span>
-          </div>
-        </article>
-        <article class="project-type-card">
-          <div class="project-type-icon" style="background: linear-gradient(135deg, rgba(233,30,140,0.08), rgba(124,58,237,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E91E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </div>
-          <h3 class="font-heading project-type-title">SITE VITRINE À CONTENU MANAGÉ</h3>
-          <p class="project-type-desc">
-            Un site vitrine moderne, rapide et optimisé pour le référencement
-            naturel, avec un espace d'administration simple pour mettre à jour
-            vos textes, images et informations quand vous le souhaitez. Votre
-            image de marque, toujours à jour.
-          </p>
-          <div class="service-tags">
-            <span class="tag">SEO</span>
-            <span class="tag">CMS</span>
-            <span class="tag">Responsive</span>
-          </div>
-        </article>
-        <article class="project-type-card">
-          <div class="project-type-icon" style="background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(59,130,246,0.08));">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"></path></svg>
-          </div>
-          <h3 class="font-heading project-type-title">PROJET SUR MESURE</h3>
-          <p class="project-type-desc">
-            <strong>Vous avez un défi complexe ? J'ai la solution technique.</strong> Plateforme métier, tableau de bord spécifique ou automatisation : je conçois l'outil qui s'adapte à vos processus, et non l'inverse.
-          </p>
-          <div class="service-tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Symfony</span>
-            <span class="tag">Sur mesure</span>
-          </div>
-        </article>
-      </div>
-      <p class="projects-closing">
-        Chaque projet démarre par un échange pour comprendre vos enjeux. Qu'il
-        s'agisse d'une idée naissante ou d'un cahier des charges détaillé, je
-        vous accompagne de la conception au déploiement — et au-delà.
-        <strong>Peu importe la nature de votre projet, il existe toujours une
-        solution technique adaptée, et c'est mon métier de la trouver pour
-        vous.</strong>
-      </p>
-    </section>
-
-    <div class="divider" role="separator"></div>
-
-    <!-- About Section -->
-    <section class="section about" id="about" aria-label="À propos de Thomas Cunin">
-      <div class="about-text">
-        <span class="section-label">À propos</span>
-        <h2 class="font-heading section-title">THOMAS CUNIN</h2>
-        <p class="about-desc">
-          Passionné par le code et la résolution de problèmes, je mets mes 5 années d'expertise au service de projets qui ont du sens. Mon approche est simple : être votre partenaire technique, pas seulement votre exécutant.
-        </p>
-        <p class="about-desc">
-          Je privilégie la transparence, la propreté du code et une communication fluide pour que la technique ne soit plus un frein, mais un moteur pour votre croissance.
-        </p>
-        <div class="about-stats">
-          <div class="stat">
-            <span class="stat-num font-heading">5+</span>
-            <span class="stat-label">ans d'expérience</span>
-          </div>
-        </div>
-      </div>
-      <div class="about-visual" aria-hidden="true">
-        <div class="terminal">
-          <div class="terminal-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <div class="terminal-body">
-            <p class="terminal-line pink">Thomas Cunin</p>
-            <p class="terminal-line">Développeur fullstack</p>
-            <p class="terminal-line gray">Strasbourg, France</p>
-            <p class="terminal-line">&nbsp;</p>
-            <p class="terminal-line orange">React · Next.js · Node.js</p>
-            <p class="terminal-line">Symfony · PHP · DevOps</p>
-            <p class="terminal-line purple">Payload CMS · Tailwind</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider" role="separator"></div>
-
-    <!-- CTA Section -->
-    <section class="cta-section" id="contact" aria-label="Contact et devis">
-      <span class="cta-label">Prêt à collaborer ?</span>
-      <h2 class="font-heading cta-title">LANCONS VOTRE PROJET</h2>
-      <p class="cta-sub">
-        Vous cherchez un <strong>développeur web à Strasbourg</strong> pour
-        votre prochain projet ? Discutons de vos besoins.
-      </p>
-      <div class="cta-btn-row">
-        <a
-          href="mailto:thomas.cunin@outlook.fr"
-          class="cta-main-btn"
-          data-umami-event="cta-main-contact-click"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-          <span>Discutons de votre projet</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="divider" role="separator"></div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <div class="logo-mark small" aria-hidden="true">TC</div>
-          <span class="footer-logo-name">Thomas Cunin</span>
-        </div>
-        <p class="footer-tagline">
-          Développeur web freelance à Strasbourg. Création de sites internet,
-          applications web et solutions digitales sur mesure.
-        </p>
-      </div>
-      <div class="footer-nav">
-        <div class="footer-col">
-          <h4 class="font-heading footer-col-title">NAVIGATION</h4>
-          <a href="/" data-umami-event="footer-nav-accueil-click">Accueil</a>
-          <a href="#expertise" data-umami-event="footer-nav-expertise-click">Expertise</a>
-          <a href="#services" data-umami-event="footer-nav-services-click">Services</a>
-          <a href="#projets" data-umami-event="footer-nav-projets-click">Projets</a>
-          <a href="#about" data-umami-event="footer-nav-about-click">À propos</a>
-        </div>
-        <div class="footer-col">
-          <h4 class="font-heading footer-col-title">RETROUVEZ-MOI</h4>
-          <a
-            href="https://www.linkedin.com/in/thomas-cunin/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-umami-event="footer-link-linkedin-click"
-          >LinkedIn</a
-          >
-          <a
-            href="https://www.malt.fr/profile/thomascunin1"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-umami-event="footer-link-malt-click"
-          >Malt</a
-          >
-        </div>
-        <div class="footer-col">
-          <h4 class="font-heading footer-col-title">CONTACT</h4>
-          <a
-            href="mailto:thomas.cunin@outlook.fr"
-            class="footer-email"
-            data-umami-event="footer-email-click"
-            >thomas.cunin@outlook.fr</a
-          >
-          <address class="footer-address">
-            Strasbourg, Alsace (Schiltigheim, Illkirch)<br />
-            SIRET : 934 612 144 00014
-          </address>
-        </div>
-      </div>
-    </div>
-    <div class="footer-divider"></div>
-    <div class="footer-bottom">
-      <span class="copyright"
-        >&copy; {new Date().getFullYear()} Thomas Cunin. Tous droits réservés.</span
-      >
-      <span class="made-with">
-        fait avec
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#E91E8C" stroke="#E91E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-        à Strasbourg
-      </span>
-    </div>
-  </footer>
+<script is:inline set:html={js}></script>
 </Layout>
-
-<script>
-  if (typeof window !== "undefined") {
-    window.addEventListener("DOMContentLoaded", () => {
-      const menuBtn = document.querySelector<HTMLButtonElement>(".mobile-menu-btn");
-      const nav = document.querySelector<HTMLElement>(".nav");
-
-      if (!menuBtn || !nav) return;
-
-      const closeMenu = () => {
-        nav.classList.remove("nav--open");
-        menuBtn.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      };
-
-      menuBtn.addEventListener("click", () => {
-        const isOpen = !nav.classList.contains("nav--open");
-
-        if (isOpen) {
-          nav.classList.add("nav--open");
-          menuBtn.classList.add("is-open");
-          menuBtn.setAttribute("aria-expanded", "true");
-        } else {
-          closeMenu();
-        }
-      });
-
-      nav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          closeMenu();
-        });
-      });
-    });
-  }
-</script>
-
-<style>
-  /* ============ HEADER ============ */
-  .header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: #ffffff;
-    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.03);
-  }
-
-  .header-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 80px;
-    position: relative;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .logo-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #ff6b35, #e91e8c);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: "Oswald", sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-  }
-
-  .logo-mark.small {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    font-size: 16px;
-  }
-
-  .logo-name {
-    font-weight: 600;
-    font-size: 16px;
-    color: #1e1e2e;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-  }
-
-  .nav a {
-    font-size: 13px;
-    color: #6b7280;
-    transition: color 0.2s;
-  }
-
-  .nav a:hover {
-    color: #e91e8c;
-  }
-
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border-radius: 24px;
-    background: linear-gradient(90deg, #ff6b35, #e91e8c);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    transition: opacity 0.2s;
-  }
-
-  .cta-btn:hover {
-    opacity: 0.9;
-  }
-
-  .mobile-menu-btn {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-  }
-
-  .mobile-menu-btn span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: #1e1e2e;
-    border-radius: 2px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-
-  .mobile-menu-btn.is-open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .mobile-menu-btn.is-open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .mobile-menu-btn.is-open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* ============ HERO ============ */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    padding: 100px 120px;
-    max-width: 1440px;
-    margin: 0 auto;
-  }
-
-  .badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #f0f1f5;
-    padding: 8px 20px;
-    border-radius: 24px;
-  }
-
-  .badge-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 4px;
-    background: #22c55e;
-  }
-
-  .badge span {
-    font-size: 12px;
-    color: #22c55e;
-  }
-
-  .hero-photo {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 3px solid transparent;
-    background: linear-gradient(#fff, #fff) padding-box,
-      linear-gradient(90deg, #ff6b35, #e91e8c, #7c3aed) border-box;
-  }
-
-  .hero-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .headline-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .headline {
-    font-size: 80px;
-    font-weight: 700;
-    color: #1e1e2e;
-    line-height: 1.1;
-    text-align: center;
-  }
-
-  .headline-line {
-    display: block;
-  }
-
-  .gradient-text {
-    background: linear-gradient(90deg, #ff6b35, #e91e8c 60%, #7c3aed);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-subtitle {
-    font-size: 16px;
-    color: #6b7280;
-    line-height: 1.6;
-    text-align: center;
-    max-width: 700px;
-  }
-
-  .hero-subtitle strong {
-    color: #4b5563;
-    font-weight: 600;
-  }
-
-  /* ============ DIVIDER ============ */
-  .divider {
-    height: 1px;
-    background: #e5e7eb;
-    max-width: 1440px;
-    margin: 0 auto;
-  }
-
-  /* ============ SECTIONS ============ */
-  .section {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 80px 120px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 48px;
-  }
-
-  .section-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-  }
-
-  .section-label {
-    font-size: 13px;
-    color: #e91e8c;
-  }
-
-  .section-title {
-    font-size: 48px;
-    font-weight: 700;
-    color: #1e1e2e;
-  }
-
-  .section-subtitle {
-    font-size: 14px;
-    color: #6b7280;
-    max-width: 600px;
-  }
-
-  /* ============ TECHNOLOGIES ============ */
-  .tech-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-  }
-
-  .tech-row {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .tech-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 24px;
-    border-radius: 24px;
-    background: #fff;
-    border: 1px solid #f0f1f5;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .tech-pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  }
-
-  .tech-pill span {
-    font-size: 13px;
-    font-weight: 600;
-    color: #1e1e2e;
-  }
-
-  /* ============ SERVICES ============ */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    width: 100%;
-  }
-
-  .service-card {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 28px;
-    border-radius: 16px;
-    background: #fff;
-    border: 1px solid #f0f1f5;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .service-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  }
-
-  .service-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .service-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #1e1e2e;
-  }
-
-  .service-desc {
-    font-size: 12px;
-    color: #6b7280;
-    line-height: 1.6;
-  }
-
-  .service-tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: #e8eaf0;
-    font-size: 10px;
-    font-weight: 600;
-    color: #7c3aed;
-  }
-
-  /* ============ PROJECTS ============ */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    width: 100%;
-  }
-
-  .project-type-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 32px;
-    border-radius: 16px;
-    background: #fff;
-    border: 1px solid #f0f1f5;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .project-type-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  }
-
-  .project-type-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .project-type-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #1e1e2e;
-  }
-
-  .project-type-desc {
-    font-size: 13px;
-    color: #6b7280;
-    line-height: 1.7;
-  }
-
-  .projects-closing {
-    font-size: 14px;
-    color: #6b7280;
-    line-height: 1.7;
-    text-align: center;
-    max-width: 740px;
-  }
-
-  .projects-closing strong {
-    color: #1e1e2e;
-  }
-
-  /* ============ ABOUT ============ */
-  .about {
-    flex-direction: row;
-    align-items: center;
-    gap: 64px;
-  }
-
-  .about-text {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    flex: 1;
-  }
-
-  .about-desc {
-    font-size: 13px;
-    color: #6b7280;
-    line-height: 1.7;
-  }
-
-  .about-desc strong {
-    color: #4b5563;
-  }
-
-  .about-stats {
-    display: flex;
-    gap: 32px;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .stat-num {
-    font-size: 36px;
-    font-weight: 700;
-    background: linear-gradient(90deg, #ff6b35, #e91e8c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: #6b7280;
-  }
-
-  .about-visual {
-    width: 400px;
-    min-width: 400px;
-    height: 400px;
-    background: #f5f6fa;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .terminal {
-    background: #fff;
-    border-radius: 16px;
-    padding: 20px;
-    width: 320px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  }
-
-  .terminal-header {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  .dot.red { background: #ff5f57; }
-  .dot.yellow { background: #febc2e; }
-  .dot.green { background: #28c840; }
-
-  .terminal-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .terminal-line {
-    font-size: 11px;
-    font-weight: 400;
-    color: #1e1e2e;
-  }
-
-  .terminal-line.pink { color: #e91e8c; font-weight: 600; }
-  .terminal-line.gray { color: #6b7280; }
-  .terminal-line.orange { color: #ff6b35; }
-  .terminal-line.purple { color: #7c3aed; font-weight: 600; }
-
-  /* ============ CTA ============ */
-  .cta-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    padding: 100px 120px;
-    background: linear-gradient(180deg, #1e1e2e, #2d1b4e 50%, #4a1942);
-    max-width: 1440px;
-    margin: 0 auto;
-  }
-
-  .cta-label {
-    font-size: 13px;
-    color: #e91e8c;
-  }
-
-  .cta-title {
-    font-size: 56px;
-    font-weight: 700;
-    color: #fff;
-    text-align: center;
-  }
-
-  .cta-sub {
-    font-size: 14px;
-    color: #9ca3af;
-    line-height: 1.6;
-    text-align: center;
-    max-width: 600px;
-  }
-
-  .cta-sub strong {
-    color: #d1d5db;
-  }
-
-  .cta-btn-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .cta-main-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 36px;
-    border-radius: 24px;
-    background: linear-gradient(90deg, #ff6b35, #e91e8c);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-
-  .cta-main-btn:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-  }
-
-  /* ============ FOOTER ============ */
-  .footer {
-    max-width: 1440px;
-    margin: 0 auto;
-    background: #f8f9fc;
-    padding: 48px 120px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .footer-top {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 300px;
-  }
-
-  .footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .footer-logo-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e1e2e;
-  }
-
-  .footer-tagline {
-    font-size: 11px;
-    color: #6b7280;
-    line-height: 1.6;
-  }
-
-  .footer-nav {
-    display: flex;
-    gap: 64px;
-  }
-
-  .footer-col {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .footer-col-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e1e2e;
-  }
-
-  .footer-col a,
-  .footer-col span {
-    font-size: 11px;
-    color: #6b7280;
-    transition: color 0.2s;
-  }
-
-  .footer-col a:hover {
-    color: #e91e8c;
-  }
-
-  .footer-email {
-    color: #e91e8c !important;
-  }
-
-  .footer-address {
-    font-style: normal;
-    font-size: 11px;
-    color: #6b7280;
-    line-height: 1.6;
-  }
-
-  .footer-divider {
-    height: 1px;
-    background: #e5e7eb;
-    width: 100%;
-  }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-  }
-
-  .copyright {
-    font-size: 10px;
-    color: #9ca3af;
-  }
-
-  .made-with {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10px;
-    color: #9ca3af;
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 1024px) {
-    .header-inner { padding: 16px 32px; }
-    .hero { padding: 60px 32px; }
-    .headline { font-size: 48px; }
-    .section { padding: 60px 32px; }
-    .section-title { font-size: 36px; }
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .projects-grid { grid-template-columns: 1fr 1fr; }
-    .about { flex-direction: column; }
-    .about-visual { width: 100%; min-width: unset; height: auto; padding: 40px 20px; }
-    .cta-section { padding: 60px 32px; }
-    .cta-title { font-size: 36px; }
-    .footer { padding: 32px; }
-    .footer-top { flex-direction: column; gap: 32px; }
-    .footer-nav { flex-wrap: wrap; gap: 32px; }
-  }
-
-  @media (max-width: 768px) {
-    .header-inner { padding: 16px 20px; }
-    .nav {
-      position: absolute;
-      inset: 64px 20px auto 20px;
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-    }
-    .nav.nav--open {
-      display: flex;
-    }
-    .cta-btn { display: none; }
-    .mobile-menu-btn { display: flex; }
-    .hero { padding: 48px 20px; gap: 24px; }
-    .hero-photo { width: 140px; height: 140px; }
-    .headline { font-size: 36px; }
-    .hero-subtitle { font-size: 14px; }
-    .section { padding: 48px 20px; gap: 32px; }
-    .section-title { font-size: 28px; text-align: center; }
-    .tech-row { gap: 10px; }
-    .tech-pill { padding: 10px 16px; }
-    .tech-pill span { font-size: 11px; }
-    .services-grid { grid-template-columns: 1fr; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .project-type-card { padding: 24px; }
-    .about { gap: 32px; }
-    .about-visual { height: auto; padding: 32px 16px; }
-    .terminal { width: 100%; }
-    .cta-section { padding: 48px 20px; }
-    .cta-title { font-size: 28px; }
-    .footer { padding: 32px 20px; }
-    .footer-nav { gap: 24px; }
-    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-  }
-</style>

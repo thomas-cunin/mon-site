@@ -5,7 +5,8 @@ Site portfolio de Thomas Cunin — Développeur web freelance fullstack à Stras
 ## Stack
 
 - **[Astro](https://astro.build/)** — Framework statique, HTML-first
-- **JetBrains Mono** + **Oswald** — Typographies Google Fonts
+- **Archivo** (titres), **Instrument Serif** (accents), **Bricolage Grotesque** (texte) — Google Fonts
+- Design « pop » : la page est dans `src/pages/index.astro`, son CSS et son JS dans `src/pop/`, les images dans `public/assets/`
 - **SEO optimisé** — JSON-LD (Person, ProfessionalService, WebSite), Open Graph, sitemap XML, robots.txt, balises geo
 
 ## Commandes
