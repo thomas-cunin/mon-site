@@ -7,4 +7,6 @@ export default defineConfig({
   site: 'https://thomas-cunin.fr',
   integrations: [sitemap()],
   compressHTML: true,
+  trailingSlash: 'never',
+  build: { format: 'file' },
 });
