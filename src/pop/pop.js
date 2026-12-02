@@ -363,6 +363,7 @@
   var btn = form.querySelector('button[type=submit]');
   var MAIL = '<a href="mailto:thomas.cunin@outlook.fr">thomas.cunin@outlook.fr</a>';
   form.elements.t.value = String(Date.now());
+  function track(name, data){ try { if (window.umami && umami.track) umami.track(name, data); } catch(e){} }
 
   // Contexte joint au message, calculé dans la page uniquement (aucun cookie, aucun stockage).
   var ctx = { start: Date.now(), visibleMs: 0, visSince: document.hidden ? 0 : Date.now(),
@@ -384,11 +385,14 @@
   function noteProject(){
     var m = location.hash.match(/^#(?:realisation|etude)\/([\w-]+)/);
     if (!m) return;
+    track('projet-ouvert', { projet: m[1] });
     var t = document.getElementById('cas-' + m[1] + '-t');
     var name = t ? t.textContent.replace(/\s+/g,' ').trim() : m[1];
     if (ctx.seen.indexOf(name) < 0) ctx.seen.push(name);
   }
   addEventListener('hashchange', noteProject); noteProject();
+  var started = false;
+  form.addEventListener('focusin', function(){ if (!started){ started = true; track('formulaire-commence'); } });
   var msgField = form.elements.message;
   msgField.addEventListener('paste', function(e){
     var txt = (e.clipboardData || window.clipboardData);
@@ -416,7 +420,7 @@
     mark(f.email, !okMail); if (!okMail){ first = first || f.email; msgs.push('un e-mail valide'); }
     var okMsg = message.length >= 10;
     mark(f.message, !okMsg); if (!okMsg){ first = first || f.message; msgs.push('quelques mots sur votre idée'); }
-    if (first){ say('Il manque ' + msgs.join(', ') + '.', true); first.focus(); return false; }
+    if (first){ say('Il manque ' + msgs.join(', ') + '.', true); first.focus(); track('formulaire-incomplet', { manque: msgs.join(', ') }); return false; }
     return true;
   }
 
@@ -441,13 +445,16 @@
         if (res.j && res.j.ok){
           document.getElementById('cf-who').textContent = data.name ? ' ' + data.name.split(' ')[0] : '';
           form.hidden = true; done.hidden = false; done.focus();
+          track('formulaire-envoye', { types: data.type.join(', ') || 'non précisé', colle: data.context.pastedChars > 0 ? 'oui' : 'non' });
           return;
         }
+        track('formulaire-erreur', { statut: String(res.status) });
         var m = (res.j && res.j.error) || "L'envoi n'a pas marché.";
         say(m + ' Vous pouvez aussi m’écrire à ' + MAIL + '.', true);
         btn.disabled = false;
       })
       .catch(function(){
+        track('formulaire-erreur', { statut: 'reseau' });
         say("Impossible d'envoyer le message pour l'instant. Écrivez-moi à " + MAIL + '.', true);
         btn.disabled = false;
       });
