@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { appareil, langue, lignesPage, villeDepuisIp } from "../../lib/contexte";
 
 // Route serveur : reçoit le formulaire de contact et envoie un e-mail via l'API Brevo.
 // Variables d'environnement (à définir dans Dokploy, jamais dans le dépôt) :
@@ -6,6 +7,7 @@ import type { APIRoute } from "astro";
 //   CONTACT_TO         destinataire (défaut : thomas.cunin@outlook.fr)
 //   CONTACT_FROM       expéditeur, sur un domaine authentifié dans Brevo
 //   CONTACT_FROM_NAME  nom affiché de l'expéditeur (défaut : « Site thomas-cunin.fr »)
+//   GEOIP_DB           chemin de la base DB-IP City Lite (défaut : ./geo/dbip-city-lite.mmdb)
 export const prerender = false;
 
 const TYPES = ["Site vitrine", "Application web", "Refonte d'un site", "Je ne sais pas encore"];
@@ -109,7 +111,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return fail("Merci de remplir votre nom, un e-mail valide et quelques mots sur votre idée.", 400);
   }
 
-  if (rateLimited(clientIp(request, clientAddress))) {
+  const ip = clientIp(request, clientAddress);
+  if (rateLimited(ip)) {
     return fail("Trop de messages envoyés depuis votre connexion, réessayez plus tard.", 429);
   }
 
@@ -125,7 +128,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     ["Téléphone", phone || "non renseigné"],
     ["Type de projet", types.join(", ") || "non précisé"],
   ];
-  const text = `${lines.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\nMessage :\n${message}\n`;
+  const dev = appareil(request.headers);
+  const ctxLines: [string, string][] = [
+    ["Ville (approx., d'après l'IP)", await villeDepuisIp(ip)],
+    ["Appareil", dev.type],
+    ["Système", dev.os],
+    ["Navigateur", dev.navigateur],
+    ["Langue", langue(request.headers)],
+    ...lignesPage(raw.context as Parameters<typeof lignesPage>[0], message.length),
+  ];
+  const text = `${lines.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\nMessage :\n${message}\n\nContexte (automatique) :\n${ctxLines.map(([k, v]) => `${k} : ${v}`).join("\n")}\n`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#141414">
 <h2 style="margin:0 0 12px;color:#00766E">Nouveau message depuis thomas-cunin.fr</h2>
 <table style="border-collapse:collapse">${lines
@@ -133,6 +145,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     .join("")}</table>
 <p style="margin:16px 0 6px;font-weight:bold">Message</p>
 <div style="white-space:pre-wrap;background:#F6F0E4;border-left:4px solid #00766E;padding:12px 14px">${esc(message)}</div>
+<p style="margin:20px 0 6px;font-weight:bold;color:#00766E">Contexte (automatique)</p>
+<table style="border-collapse:collapse;font-size:14px;color:#333">${ctxLines
+    .map(([k, v]) => `<tr><td style="padding:3px 12px 3px 0;font-weight:bold;white-space:nowrap">${esc(k)}</td><td style="padding:3px 0">${esc(v)}</td></tr>`)
+    .join("")}</table>
 <p style="margin-top:16px;color:#666;font-size:13px">Répondez directement à cet e-mail pour écrire à ${esc(name)}.</p></div>`;
 
   if (!apiKey || !from) {

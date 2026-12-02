@@ -364,6 +364,47 @@
   var MAIL = '<a href="mailto:thomas.cunin@outlook.fr">thomas.cunin@outlook.fr</a>';
   form.elements.t.value = String(Date.now());
 
+  // Contexte joint au message, calculé dans la page uniquement (aucun cookie, aucun stockage).
+  var ctx = { start: Date.now(), visibleMs: 0, visSince: document.hidden ? 0 : Date.now(),
+    pasted: 0, typed: 0, maxScroll: 0, seen: [], ref: '', utm: '' };
+  try {
+    if (document.referrer && new URL(document.referrer).host !== location.host) ctx.ref = new URL(document.referrer).host;
+  } catch(e){}
+  ctx.utm = ['utm_source','utm_medium','utm_campaign'].map(function(k){
+    var v = new URLSearchParams(location.search).get(k); return v ? k.slice(4) + '=' + v : '';
+  }).filter(Boolean).join(' ');
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ if (ctx.visSince){ ctx.visibleMs += Date.now() - ctx.visSince; ctx.visSince = 0; } }
+    else ctx.visSince = Date.now();
+  });
+  addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0) ctx.maxScroll = Math.max(ctx.maxScroll, Math.round(scrollY / h * 100));
+  }, {passive:true});
+  function noteProject(){
+    var m = location.hash.match(/^#(?:realisation|etude)\/([\w-]+)/);
+    if (!m) return;
+    var t = document.getElementById('cas-' + m[1] + '-t');
+    var name = t ? t.textContent.replace(/\s+/g,' ').trim() : m[1];
+    if (ctx.seen.indexOf(name) < 0) ctx.seen.push(name);
+  }
+  addEventListener('hashchange', noteProject); noteProject();
+  var msgField = form.elements.message;
+  msgField.addEventListener('paste', function(e){
+    var txt = (e.clipboardData || window.clipboardData);
+    txt = txt ? txt.getData('text') : '';
+    ctx.pasted += txt.length;
+  });
+  msgField.addEventListener('input', function(e){
+    if (e.inputType === 'insertText' || e.inputType === 'insertLineBreak' || e.inputType === 'insertCompositionText') ctx.typed += (e.data || ' ').length;
+  });
+  function context(){
+    var now = Date.now();
+    return { timeOnPageMs: now - ctx.start, visibleMs: ctx.visibleMs + (ctx.visSince ? now - ctx.visSince : 0),
+      pastedChars: ctx.pasted, typedChars: ctx.typed, maxScroll: ctx.maxScroll, projectsSeen: ctx.seen.slice(0, 10),
+      referrer: ctx.ref, utm: ctx.utm, viewport: innerWidth + 'x' + innerHeight };
+  }
+
   function say(msg, isErr){ status.innerHTML = msg; status.classList.toggle('err', !!isErr); }
   function mark(el, bad){ if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
 
@@ -390,7 +431,8 @@
     var data = {
       name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
       message: f.message.value.trim(), website: f.website.value, t: f.t.value,
-      type: [].slice.call(form.querySelectorAll('input[name=type]:checked')).map(function(i){ return i.value; })
+      type: [].slice.call(form.querySelectorAll('input[name=type]:checked')).map(function(i){ return i.value; }),
+      context: context()
     };
     btn.disabled = true; say('Envoi en cours…');
     fetch('/api/contact', { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(data) })
