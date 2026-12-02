@@ -353,3 +353,63 @@
   addEventListener('load', function(){ layoutCards(); });
   layoutCards(); onScroll();
 })();
+
+/* ---------- formulaire de contact ---------- */
+(function(){
+  var form = document.getElementById('cform');
+  if (!form) return;
+  var done = document.getElementById('cf-done');
+  var status = form.querySelector('.cf-status');
+  var btn = form.querySelector('button[type=submit]');
+  var MAIL = '<a href="mailto:thomas.cunin@outlook.fr">thomas.cunin@outlook.fr</a>';
+  form.elements.t.value = String(Date.now());
+
+  function say(msg, isErr){ status.innerHTML = msg; status.classList.toggle('err', !!isErr); }
+  function mark(el, bad){ if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+
+  function check(){
+    var f = form.elements, first = null, msgs = [];
+    var name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+    mark(f.name, !name); if (!name){ first = first || f.name; msgs.push('votre nom'); }
+    var okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    mark(f.email, !okMail); if (!okMail){ first = first || f.email; msgs.push('un e-mail valide'); }
+    var okMsg = message.length >= 10;
+    mark(f.message, !okMsg); if (!okMsg){ first = first || f.message; msgs.push('quelques mots sur votre idée'); }
+    if (first){ say('Il manque ' + msgs.join(', ') + '.', true); first.focus(); return false; }
+    return true;
+  }
+
+  ['name','email','message'].forEach(function(n){
+    form.elements[n].addEventListener('input', function(){ this.removeAttribute('aria-invalid'); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!check()) return;
+    var f = form.elements;
+    var data = {
+      name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+      message: f.message.value.trim(), website: f.website.value, t: f.t.value,
+      type: [].slice.call(form.querySelectorAll('input[name=type]:checked')).map(function(i){ return i.value; })
+    };
+    btn.disabled = true; say('Envoi en cours…');
+    fetch('/api/contact', { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(data) })
+      .then(function(r){ return r.json().catch(function(){ return { ok:false }; }).then(function(j){ return { status:r.status, j:j }; }); })
+      .then(function(res){
+        if (res.j && res.j.ok){
+          document.getElementById('cf-who').textContent = data.name ? ' ' + data.name.split(' ')[0] : '';
+          form.hidden = true; done.hidden = false; done.focus();
+          return;
+        }
+        var m = (res.j && res.j.error) || "L'envoi n'a pas marché.";
+        say(m + ' Vous pouvez aussi m’écrire à ' + MAIL + '.', true);
+        btn.disabled = false;
+      })
+      .catch(function(){
+        say("Impossible d'envoyer le message pour l'instant. Écrivez-moi à " + MAIL + '.', true);
+        btn.disabled = false;
+      });
+  });
+
+  if (/[?&]envoye=1/.test(location.search)){ form.hidden = true; done.hidden = false; }
+})();

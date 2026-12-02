@@ -285,9 +285,39 @@ import js from "../pop/pop.js?raw";
   <span class="note rv">Prêt à collaborer ?</span>
   <h2 class="disp rv" id="ct-t">Lançons <span class="y">votre</span><br>projet.</h2>
   <p class="lead rv">Vous cherchez un développeur web à Strasbourg pour votre prochain projet ? Discutons de vos besoins.</p>
-  <a class="mail rv" href="mailto:thomas.cunin@outlook.fr" aria-label="Écrire à thomas.cunin@outlook.fr"><span>thomas.cunin</span><span>@outlook.fr</span></a>
+  <div class="cf-wrap rv">
+  <form class="cform" id="cform" action="/api/contact" method="post" novalidate>
+    <span class="tp" aria-hidden="true"></span>
+    <fieldset class="cf-types">
+      <legend>Votre projet, c'est plutôt…</legend>
+      <label class="chip"><input type="checkbox" name="type" value="Site vitrine"><span>Site vitrine</span></label>
+      <label class="chip"><input type="checkbox" name="type" value="Application web"><span>Application web</span></label>
+      <label class="chip"><input type="checkbox" name="type" value="Refonte d'un site"><span>Refonte d'un site</span></label>
+      <label class="chip"><input type="checkbox" name="type" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+    </fieldset>
+    <div class="cf-grid">
+      <label class="cf-f"><span>Votre nom</span><input name="name" autocomplete="name" required maxlength="100"></label>
+      <label class="cf-f"><span>Votre e-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+      <label class="cf-f"><span>Téléphone <i>(facultatif)</i></span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+    </div>
+    <label class="cf-f"><span>Racontez-moi votre idée</span><textarea name="message" rows="5" required minlength="10" maxlength="5000" placeholder="Votre activité, ce que vous aimeriez sur votre site, pour quand…"></textarea></label>
+    <div class="cf-hp" aria-hidden="true"><label>Laissez ce champ vide <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="t" value="">
+    <div class="cf-foot">
+      <button class="btn" type="submit">Envoyer mon idée <span class="ar">→</span></button>
+      <p class="cf-legal">Vos informations servent uniquement à vous répondre. <a href="/mentions-legales#confidentialite">Confidentialité</a></p>
+    </div>
+    <p class="cf-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="cf-done" id="cf-done" tabindex="-1" hidden>
+    <svg class="cf-star" viewBox="-50 -50 100 100" aria-hidden="true"><path data-star="12,49,30" fill="#FF5A36" stroke="#141414" stroke-width="2"/></svg>
+    <p class="cf-done-t">Bien reçu&nbsp;!</p>
+    <p>Merci<span id="cf-who"></span>, votre idée est dans ma boîte. Je vous réponds très vite.</p>
+  </div>
+  </div>
+  <p class="cf-or rv">Vous préférez écrire directement&nbsp;?</p>
+  <a class="mail small rv" href="mailto:thomas.cunin@outlook.fr" aria-label="Écrire à thomas.cunin@outlook.fr"><span>thomas.cunin</span><span>@outlook.fr</span></a>
   <div class="ct-row rv">
-    <a class="btn sun" href="mailto:thomas.cunin@outlook.fr">Discutons de votre projet <span class="ar">→</span></a>
     <a class="ulink" href="https://www.linkedin.com/in/thomas-cunin/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="ulink" href="https://www.malt.fr/profile/thomascunin1" target="_blank" rel="noopener">Malt</a>
   </div>
