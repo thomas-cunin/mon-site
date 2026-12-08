@@ -104,6 +104,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   // Pièges à robots : on répond « ok » sans rien envoyer.
   if (str("website", 200)) return ok();
+  // Spammeur récurrent : même nom à chaque fois, on ignore sans rien envoyer.
+  if (/robertgex/i.test(`${name} ${email} ${message}`)) return ok();
   const t = Number(str("t", 20));
   if (t && Date.now() - t < MIN_FILL_MS) return ok();
 
